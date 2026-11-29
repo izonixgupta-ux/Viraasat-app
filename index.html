@@ -3903,30 +3903,11 @@ img, svg, video, canvas { display: block; max-width: 100%; }
     background: linear-gradient(155deg, #F3EEFC 0%, #E1D5F8 100%);
     aspect-ratio: 4 / 4.25;
   }
-  .cg-side-stack {
-    position: absolute;
-    top: 14px;
-    right: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    z-index: 4;
-  }
-  .cg-side-bubble {
-    width: 54px; height: 54px; border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.56);
-    backdrop-filter: blur(16px) saturate(170%);
-    -webkit-backdrop-filter: blur(16px) saturate(170%);
-    border: 1.8px solid rgba(255, 255, 255, 0.92);
-    box-shadow: 0 8px 22px rgba(15, 18, 32, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden; color: #111216; font-weight: 700; font-size: 13px;
-  }
   .cg-bottom-glass {
     position: absolute;
     left: 10px; right: 10px; bottom: 10px;
-    border-radius: 9999px;
-    padding: 8px 16px 8px 10px;
+    border-radius: 20px;
+    padding: 8px 14px 8px 8px;
     background: rgba(255, 255, 255, 0.28);
     backdrop-filter: blur(22px) saturate(190%);
     -webkit-backdrop-filter: blur(22px) saturate(190%);
@@ -3939,7 +3920,7 @@ img, svg, video, canvas { display: block; max-width: 100%; }
     position: relative;
     width: 52px;
     height: 52px;
-    border-radius: 15px;
+    border-radius: 13px;
     background: #FFFFFF;
     padding: 5px;
     flex-shrink: 0;
@@ -19098,17 +19079,7 @@ function openClearGlassInviteCardModal() {
               ? `<img src="${escapeHtml(c.photo)}" alt="Profile" class="w-full h-full object-cover" crossorigin="anonymous" />`
               : `<div class="w-full h-full flex items-center justify-center font-display font-extrabold text-6xl text-[#5F5480]" style="background:linear-gradient(155deg,#F3EEFC 0%,#DDD2F8 60%,#F5E2F0 100%);">${escapeHtml((c.name||'V').slice(0,2).toUpperCase())}</div>`
             }
-            <!-- Right-side Floating Clear Glass Family Bubbles -->
-            <div class="cg-side-stack">
-              ${otherMembers.map(om => `
-                <div class="cg-side-bubble">
-                  ${om.photo ? `<img src="${escapeHtml(om.photo)}" class="w-full h-full object-cover"/>` : `<span>${escapeHtml((om.initials||om.name.slice(0,2)).toUpperCase())}</span>`}
-                </div>
-              `).join('')}
-              <div class="cg-side-bubble">+${extraCount}</div>
-            </div>
-
-            <!-- Full-Pill Frosted Clear Glass Bottom Capsule with Official QR -->
+            <!-- Rounded-Square Frosted Clear Glass Bottom Card with Official QR -->
             <div class="cg-bottom-glass">
               <div class="flex items-center gap-2.5">
                 <div class="cg-qr-mini-box">
@@ -19181,9 +19152,6 @@ async function exportClearGlassQrCard(shareWhatsapp=false) {
   const joinUrl = _buildDirectQrJoinUrl(c);
   const qrSrc = _getQrImageUrl(joinUrl, 400);
   const todayStr = new Date().toLocaleDateString('en-IN', { day:'numeric', month:'long' });
-  const otherMembers = state.members.filter(m => m.id !== c.memberId).slice(0, 2);
-  const extraCount = Math.max(1, state.members.length);
-
   showToast('Rendering Sharp Apple Clear Glass Card...');
 
   const loadImg = (src) => new Promise((resolve) => {
@@ -19195,11 +19163,9 @@ async function exportClearGlassQrCard(shareWhatsapp=false) {
     img.src = src;
   });
 
-  const [photoImg, qrImg, om1Img, om2Img] = await Promise.all([
+  const [photoImg, qrImg] = await Promise.all([
     loadImg(c.photo),
-    loadImg(qrSrc),
-    loadImg(otherMembers[0]?.photo || ''),
-    loadImg(otherMembers[1]?.photo || '')
+    loadImg(qrSrc)
   ]);
 
   // 2x Ultra-Crisp Retina Canvas (1200 x 1460) — Exact Reference Proportions
@@ -19316,45 +19282,10 @@ async function exportClearGlassQrCard(shareWhatsapp=false) {
   ctx.clip();
   drawHeroPhoto(ctx);
 
-  // Right-Side Floating Clear Glass Bubbles (Exact 3-bubble stack)
-  const bubbleData = [
-    { img: om1Img, txt: (otherMembers[0]?.initials || 'FM').toUpperCase() },
-    { img: om2Img, txt: (otherMembers[1]?.initials || 'VR').toUpperCase() },
-    { img: null, txt: '+' + extraCount }
-  ];
-  bubbleData.forEach((b, idx) => {
-    const bx = hx + hw - 102, by = hy + 130 + idx * 172, br = 70;
-    ctx.save();
-    ctx.shadowColor = 'rgba(18, 22, 42, 0.14)';
-    ctx.shadowBlur = 24;
-    ctx.shadowOffsetY = 8;
-    ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
-    ctx.fill();
-    ctx.restore();
-    ctx.save();
-    ctx.beginPath(); ctx.arc(bx, by, br - 3, 0, Math.PI * 2); ctx.clip();
-    if (b.img) {
-      const s = Math.max((br * 2) / b.img.width, (br * 2) / b.img.height);
-      ctx.drawImage(b.img, bx - (b.img.width * s) / 2, by - (b.img.height * s) / 2, b.img.width * s, b.img.height * s);
-    } else {
-      ctx.fillStyle = '#111216';
-      ctx.font = '700 38px Outfit, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(b.txt, bx, by + 13);
-      ctx.textAlign = 'left';
-    }
-    ctx.restore();
-    ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
-    ctx.lineWidth = 4.5;
-    ctx.stroke();
-  });
-
-  // 6. FULL-PILL FROSTED CLEAR GLASS BOTTOM CAPSULE (100% Stadium Pill Shape!)
-  const gx = hx + 32, gy = hy + hh - 216, gw = hw - 64, gh = 184;
+  // 6. ROUNDED-SQUARE FROSTED CLEAR GLASS BOTTOM BAR (Concentric with Squircle QR)
+  const gx = hx + 30, gy = hy + hh - 214, gw = hw - 60, gh = 184;
   ctx.save();
-  rrect(gx, gy, gw, gh, gh / 2);
+  rrect(gx, gy, gw, gh, 48);
   ctx.clip();
   ctx.filter = 'blur(26px) saturate(170%) brightness(1.06)';
   drawHeroPhoto(ctx);
@@ -19366,24 +19297,24 @@ async function exportClearGlassQrCard(shareWhatsapp=false) {
   ctx.fillRect(gx, gy, gw, gh);
   ctx.restore();
 
-  rrect(gx, gy, gw, gh, gh / 2);
+  rrect(gx, gy, gw, gh, 48);
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.84)';
   ctx.lineWidth = 3.5;
   ctx.stroke();
 
-  // Sleek Apple Squircle White QR Badge inside the Pill Left
-  const qx = gx + 24, qy = gy + 24, qs = 136;
+  // Concentric Apple Squircle White QR Badge inside the Rounded-Square Bar
+  const qx = gx + 22, qy = gy + 22, qs = 140;
   ctx.save();
   ctx.shadowColor = 'rgba(16, 14, 28, 0.14)';
   ctx.shadowBlur = 16;
   ctx.shadowOffsetY = 5;
-  rrect(qx, qy, qs, qs, 32);
+  rrect(qx, qy, qs, qs, 28);
   ctx.fillStyle = '#FFFFFF';
   ctx.fill();
   ctx.restore();
   if (qrImg) {
     ctx.save();
-    rrect(qx + 10, qy + 10, qs - 20, qs - 20, 18);
+    rrect(qx + 10, qy + 10, qs - 20, qs - 20, 16);
     ctx.clip();
     ctx.drawImage(qrImg, qx + 10, qy + 10, qs - 20, qs - 20);
     ctx.restore();
@@ -19637,4 +19568,4 @@ if ('serviceWorker' in navigator) {
 </body>
 </html>
 
-<!-- v304-apple-cropper-and-squircle-qr -->
+<!-- v305-clean-no-bubbles-rounded-square-bar -->
