@@ -1,24 +1,48 @@
 {
-  "name": "Viraasat \u2014 Living Digital Family Heirloom",
+  "id": "/",
+  "name": "Viraasat — Living Digital Family Heirloom",
   "short_name": "Viraasat",
-  "description": "Private digital family tree, inner circle, time capsules, voice vault, 3D e-invites & Viraasat AI.",
-  "start_url": "./index.html",
+  "description": "Private digital family tree, photo wall, time capsules, voice vault, 3D e-invites, live MCX bullion rates & Viraasat AI.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "background_color": "#F6F4EF",
   "theme_color": "#F6F4EF",
   "orientation": "portrait",
+  "lang": "en",
+  "categories": [
+    "lifestyle",
+    "social",
+    "utilities"
+  ],
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
