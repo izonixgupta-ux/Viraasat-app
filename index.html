@@ -3182,6 +3182,11 @@ img, svg, video, canvas { display: block; max-width: 100%; }
     height: 210px;
     border-radius: 22px;
   }
+  .avatar-crop-stage.qrcard-mode {
+    width: 240px;
+    height: 255px;
+    border-radius: 26px;
+  }
   .avatar-crop-stage img {
     position: absolute;
     top: 50%;
@@ -3932,11 +3937,11 @@ img, svg, video, canvas { display: block; max-width: 100%; }
   }
   .cg-qr-mini-box {
     position: relative;
-    width: 50px;
-    height: 50px;
-    border-radius: 9999px;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
     background: #FFFFFF;
-    padding: 7px;
+    padding: 5px;
     flex-shrink: 0;
     box-shadow: 0 4px 12px rgba(16, 14, 28, 0.14);
     overflow: hidden;
@@ -16425,7 +16430,7 @@ function openAvatarCropper(dataUrl, memberId) {
   const zoomInp = document.getElementById('avatar-crop-zoom');
   const zoomLbl = document.getElementById('avatar-crop-zoom-lbl');
   if (!ov || !img) return;
-  if (stage) stage.classList.remove('album-mode');
+  if (stage) stage.classList.remove('album-mode', 'qrcard-mode');
   if (eyebrow) eyebrow.textContent = 'Profile Picture';
   _cropState = { mode: 'avatar', stageW: 240, stageH: 240, memberId: memberId || '', dataUrl, natW: 1, natH: 1, baseScale: 1, zoom: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0, origX: 0, origY: 0 };
   if (zoomInp) zoomInp.value = '1';
@@ -16448,7 +16453,7 @@ function openAlbumCropper(dataUrl) {
   const zoomInp = document.getElementById('avatar-crop-zoom');
   const zoomLbl = document.getElementById('avatar-crop-zoom-lbl');
   if (!ov || !img || !dataUrl) return;
-  if (stage) stage.classList.add('album-mode');
+  if (stage) { stage.classList.remove('qrcard-mode'); stage.classList.add('album-mode'); }
   if (eyebrow) eyebrow.textContent = 'Photo Wall Framing';
   _cropState = { mode: 'album', stageW: 280, stageH: 210, memberId: '', dataUrl, natW: 1, natH: 1, baseScale: 1, zoom: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0, origX: 0, origY: 0 };
   if (zoomInp) zoomInp.value = '1';
@@ -16508,14 +16513,38 @@ function closeAvatarCropper() {
   _cropState.dragging = false;
 }
 
+function openQrCardCropper(dataUrl) {
+  const ov = document.getElementById('avatar-crop-overlay');
+  const stage = document.getElementById('avatar-crop-stage');
+  const eyebrow = document.getElementById('avatar-crop-eyebrow');
+  const img = document.getElementById('avatar-crop-img');
+  const zoomInp = document.getElementById('avatar-crop-zoom');
+  const zoomLbl = document.getElementById('avatar-crop-zoom-lbl');
+  if (!ov || !img || !dataUrl) return;
+  if (stage) { stage.classList.remove('album-mode'); stage.classList.add('qrcard-mode'); }
+  if (eyebrow) eyebrow.textContent = 'Clear Glass Card Framing';
+  _cropState = { mode: 'qrcard', stageW: 240, stageH: 255, memberId: '', dataUrl, natW: 1, natH: 1, baseScale: 1, zoom: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0, origX: 0, origY: 0 };
+  if (zoomInp) zoomInp.value = '1';
+  if (zoomLbl) zoomLbl.textContent = '1.0x';
+  img.onload = () => {
+    _cropState.natW = img.naturalWidth || 1;
+    _cropState.natH = img.naturalHeight || 1;
+    _cropState.baseScale = Math.max(_cropState.stageW / _cropState.natW, _cropState.stageH / _cropState.natH);
+    _updateAvatarCropTransform();
+  };
+  img.src = dataUrl;
+  ov.classList.add('open');
+}
+
 function applyAvatarCrop() {
   const img = document.getElementById('avatar-crop-img');
   if (!img || !img.complete) return;
   const isAlbum = _cropState.mode === 'album';
+  const isQrCard = _cropState.mode === 'qrcard';
   const sw = _cropState.stageW || (isAlbum ? 280 : 240);
-  const sh = _cropState.stageH || (isAlbum ? 210 : 240);
-  const outW = isAlbum ? 800 : 400;
-  const outH = isAlbum ? 600 : 400;
+  const sh = _cropState.stageH || (isAlbum ? 210 : (isQrCard ? 255 : 240));
+  const outW = isAlbum ? 800 : (isQrCard ? 960 : 400);
+  const outH = isAlbum ? 600 : (isQrCard ? 1020 : 400);
   const ratioX = outW / sw;
   const ratioY = outH / sh;
   const canvas = document.createElement('canvas');
@@ -16532,6 +16561,12 @@ function applyAvatarCrop() {
   ctx.drawImage(img, dx, dy, drawW, drawH);
   const croppedUrl = canvas.toDataURL('image/jpeg', 0.90);
   closeAvatarCropper();
+  if (isQrCard) {
+    _qrCardState.photo = croppedUrl;
+    openClearGlassInviteCardModal();
+    showToast('Card Photo Adjusted');
+    return;
+  }
   if (isAlbum) {
     pendingAlbumPhotoData = croppedUrl;
     const wrap = document.getElementById('album-photo-prev');
@@ -19102,6 +19137,7 @@ function openClearGlassInviteCardModal() {
             + Custom Photo
             <input type="file" accept="image/*" class="hidden" onchange="handleQrCardCustomPhoto(event)" />
           </label>
+          ${c.photo ? `<button onclick="openQrCardCropper(_qrCardState.photo)" class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold surface shrink-0" style="border-color:var(--gold); color:var(--gold);">Adjust Photo</button>` : ''}
         </div>
         <div class="grid grid-cols-2 gap-2">
           <input type="text" value="${escapeHtml(c.name)}" onchange="_qrCardState.name=this.value.trim()||'Member'; openClearGlassInviteCardModal();" placeholder="Your Name" class="px-3 py-2 rounded-xl surface text-xs outline-none" />
@@ -19134,9 +19170,8 @@ function handleQrCardCustomPhoto(e) {
   if (!file) return;
   const r = new FileReader();
   r.onload = () => {
-    _qrCardState.photo = r.result;
     _qrCardState.memberId = '';
-    openClearGlassInviteCardModal();
+    openQrCardCropper(r.result);
   };
   r.readAsDataURL(file);
 }
@@ -19336,20 +19371,21 @@ async function exportClearGlassQrCard(shareWhatsapp=false) {
   ctx.lineWidth = 3.5;
   ctx.stroke();
 
-  // Circular White QR Badge inside the Pill Left
+  // Sleek Apple Squircle White QR Badge inside the Pill Left
   const qx = gx + 24, qy = gy + 24, qs = 136;
   ctx.save();
   ctx.shadowColor = 'rgba(16, 14, 28, 0.14)';
   ctx.shadowBlur = 16;
   ctx.shadowOffsetY = 5;
-  ctx.beginPath(); ctx.arc(qx + qs / 2, qy + qs / 2, qs / 2, 0, Math.PI * 2);
+  rrect(qx, qy, qs, qs, 32);
   ctx.fillStyle = '#FFFFFF';
   ctx.fill();
   ctx.restore();
   if (qrImg) {
     ctx.save();
-    ctx.beginPath(); ctx.arc(qx + qs / 2, qy + qs / 2, qs / 2 - 12, 0, Math.PI * 2); ctx.clip();
-    ctx.drawImage(qrImg, qx + 18, qy + 18, qs - 36, qs - 36);
+    rrect(qx + 10, qy + 10, qs - 20, qs - 20, 18);
+    ctx.clip();
+    ctx.drawImage(qrImg, qx + 10, qy + 10, qs - 20, qs - 20);
     ctx.restore();
   }
   ctx.beginPath(); ctx.arc(qx + qs / 2, qy + qs / 2, 16, 0, Math.PI * 2);
@@ -19601,4 +19637,4 @@ if ('serviceWorker' in navigator) {
 </body>
 </html>
 
-<!-- v303-100pct-reference-accurate-clearglass-card -->
+<!-- v304-apple-cropper-and-squircle-qr -->
