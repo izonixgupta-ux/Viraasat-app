@@ -3804,59 +3804,24 @@ img, svg, video, canvas { display: block; max-width: 100%; }
   }
 
   /* ==========================================================================
-     SOFTWARE UPDATE POPUP (iOS DARK GLASS) & FULLSCREEN FESTIVAL WISH SPLASH
+     OWNER FULLSCREEN BROADCAST SPLASH & CLEAR GLASS QR / AI IMAGE CARDS
   ========================================================================== */
-  #viraasat-update-overlay {
-    position: fixed; inset: 0; z-index: 9998;
-    display: none; align-items: center; justify-content: center; padding: 18px;
-    background: rgba(6, 7, 11, 0.72);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-  }
-  #viraasat-update-overlay.open { display: flex; }
-  .v-upd-card {
-    width: 100%; max-width: 348px;
-    border-radius: 30px; overflow: hidden;
-    background: linear-gradient(160deg, rgba(32, 34, 42, 0.96) 0%, rgba(16, 17, 22, 0.98) 100%);
-    border: 1.2px solid rgba(255, 255, 255, 0.16);
-    border-top: 1.6px solid rgba(255, 255, 255, 0.36);
-    box-shadow: 0 32px 84px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    color: #FFFFFF;
-    animation: iosCallSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .v-upd-progress-track {
-    height: 4px; width: 100%; border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.16); overflow: hidden;
-  }
-  .v-upd-progress-bar {
-    height: 100%; width: 0%; border-radius: 9999px;
-    background: linear-gradient(90deg, #F5DFB0, #FFFFFF, #C8A97E);
-    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .v-upd-banner {
-    position: relative; overflow: hidden;
-    border-radius: 18px; padding: 16px 14px;
-    background:
-      radial-gradient(85% 90% at 15% 15%, rgba(235, 186, 108, 0.52) 0%, transparent 60%),
-      radial-gradient(80% 80% at 88% 85%, rgba(164, 112, 236, 0.48) 0%, transparent 62%),
-      linear-gradient(145deg, #1E1A18 0%, #11131B 100%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-  }
-
-  /* Fullscreen Automated Festival Wish Splash */
   #viraasat-festival-overlay {
     position: fixed; inset: 0; z-index: 9999;
     display: none; flex-direction: column; justify-content: flex-end;
-    overflow: hidden; background: #140B18; color: #FFFFFF;
+    overflow: hidden; background: #0B0A10; color: #FFFFFF;
     animation: iosCallSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   #viraasat-festival-overlay.open { display: flex; }
   .v-fest-art {
     position: absolute; inset: 0; z-index: 0; pointer-events: none;
   }
+  .v-fest-art img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
   .v-fest-scrim {
     position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(180deg, rgba(10,6,14,0.12) 0%, rgba(10,6,14,0.18) 46%, rgba(10,6,14,0.82) 78%, rgba(10,6,14,0.96) 100%);
+    background: linear-gradient(180deg, rgba(10,8,14,0.08) 0%, rgba(10,8,14,0.16) 48%, rgba(10,8,14,0.82) 78%, rgba(10,8,14,0.96) 100%);
   }
   .v-fest-content {
     position: relative; z-index: 2;
@@ -3868,7 +3833,7 @@ img, svg, video, canvas { display: block; max-width: 100%; }
     background: rgba(255, 255, 255, 0.22);
     backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
-    border: 1.2px solid rgba(255, 255, 255, 0.42);
+    border: 1.2px solid rgba(255, 255, 255, 0.45);
     color: #FFFFFF; font-family: 'Outfit', sans-serif;
     font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
@@ -3876,6 +3841,76 @@ img, svg, video, canvas { display: block; max-width: 100%; }
   }
   .v-fest-btn:active { transform: scale(0.96); }
 
+  /* Clear Glass UI Shareable QR Card & AI Image Generation Card */
+  .cg-card-shell {
+    position: relative;
+    border-radius: 32px;
+    padding: 14px;
+    background: linear-gradient(155deg, rgba(255,255,255,0.78) 0%, rgba(244,245,250,0.62) 100%);
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    border: 1.4px solid rgba(255,255,255,0.90);
+    box-shadow: 0 18px 46px rgba(15, 18, 32, 0.12), inset 0 1.5px 0 rgba(255,255,255,0.95);
+    color: #14151A;
+  }
+  .dark .cg-card-shell {
+    background: linear-gradient(155deg, rgba(255,255,255,0.14) 0%, rgba(22,24,36,0.64) 100%);
+    border: 1.2px solid rgba(255,255,255,0.24);
+    border-top-color: rgba(255,255,255,0.48);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48), inset 0 1.5px 0 rgba(255,255,255,0.28);
+    color: #FFFFFF;
+  }
+  .cg-circle-icon {
+    width: 40px; height: 40px; border-radius: 9999px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.88);
+    border: 1px solid rgba(17,18,22,0.06);
+    box-shadow: 0 4px 14px rgba(16,18,28,0.06);
+    color: #14151A; flex-shrink: 0;
+  }
+  .dark .cg-circle-icon {
+    background: rgba(255,255,255,0.14);
+    border-color: rgba(255,255,255,0.22);
+    color: #FFFFFF;
+  }
+  .cg-pill {
+    display: inline-flex; align-items: center;
+    padding: 3px 10px; border-radius: 9999px;
+    font-size: 10.5px; font-weight: 600;
+    background: rgba(17,18,22,0.06);
+    color: #363842;
+  }
+  .dark .cg-pill {
+    background: rgba(255,255,255,0.14);
+    color: rgba(255,255,255,0.88);
+  }
+  .cg-hero-box {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #ECE9F8 0%, #DFD8F5 100%);
+    aspect-ratio: 4 / 4.55;
+  }
+  .cg-side-bubble {
+    width: 44px; height: 44px; border-radius: 9999px;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255,255,255,0.92);
+    box-shadow: 0 8px 20px rgba(15,18,32,0.16);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; color: #14151A; font-weight: 700; font-size: 11px;
+  }
+  .cg-bottom-glass {
+    position: absolute; left: 10px; right: 10px; bottom: 10px;
+    border-radius: 22px; padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.34);
+    backdrop-filter: blur(22px) saturate(190%);
+    -webkit-backdrop-filter: blur(22px) saturate(190%);
+    border: 1.2px solid rgba(255, 255, 255, 0.62);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    color: #FFFFFF;
+  }
 </style>
 </head>
 <body>
@@ -3982,6 +4017,8 @@ img, svg, video, canvas { display: block; max-width: 100%; }
 
     <!-- Quick Automation Chips -->
     <div class="px-4 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar vai-chips-row">
+      <button onclick="openClearGlassInviteCardModal()" class="vai-chip">My QR Invite Card</button>
+      <button onclick="sendViraasatAIPrompt('Generate image: adorable 3D chibi vinyl toy girl with lavender hair, studio lighting')" class="vai-chip">Generate AI Image</button>
       <button onclick="sendViraasatAIPrompt('Design a royal wedding card for Aarav & Riya on 2 Dec 2026 at Heritage Lawn, Jaipur')" class="vai-chip">Wedding Card</button>
       <button onclick="sendViraasatAIPrompt('Lock a birthday wish time capsule for Papa on 15 January 2027')" class="vai-chip">Birthday Capsule</button>
       <button onclick="sendViraasatAIPrompt('Add Grandfather to my family tree born in 1948')" class="vai-chip">Add Member</button>
@@ -4361,50 +4398,14 @@ img, svg, video, canvas { display: block; max-width: 100%; }
 </div>
 
 
-<!-- SOFTWARE UPDATE POPUP (AUTO-CHECKS ON LAUNCH) -->
-<div id="viraasat-update-overlay" onclick="if(event.target===this) closeSoftwareUpdatePopup()">
-  <div class="v-upd-card">
-    <div class="px-5 pt-6 pb-4 text-center">
-      <div class="font-display font-bold text-[19px] tracking-tight" id="v-upd-title">Software Update</div>
-      <div class="text-[12.5px] text-white/75 mt-1" id="v-upd-sub">Viraasat 2.9 is ready to install</div>
-      <div class="v-upd-progress-track mt-4">
-        <div id="v-upd-bar" class="v-upd-progress-bar"></div>
-      </div>
-    </div>
-
-    <div class="px-5 pb-4">
-      <div class="text-[12px] font-medium text-white/60 mb-2">What’s new</div>
-      <div class="v-upd-banner">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5DFB0]">Viraasat</span>
-          <span id="v-upd-ver-pill" class="px-2 py-0.5 rounded-full bg-white/15 text-[9.5px] font-bold text-white">v2.9</span>
-        </div>
-        <div id="v-upd-banner-head" class="font-display font-bold text-[16px] leading-snug text-white">Direct Family Add, New Icons &amp; Festival Wishes</div>
-        <div class="text-[11px] text-white/70 mt-1">Liquid Prism &bull; GTA 6 Vice Icon &bull; Auto Wishes</div>
-      </div>
-
-      <div class="mt-4">
-        <div class="font-display font-bold text-[16px] mb-2">Top Features</div>
-        <ul id="v-upd-features" class="space-y-1.5 text-[12.5px] text-white/85 leading-snug pl-1"></ul>
-      </div>
-    </div>
-
-    <div class="border-t border-white/12 grid grid-cols-2 divide-x divide-white/12">
-      <button onclick="closeSoftwareUpdatePopup()" class="py-3.5 text-[14px] font-medium text-white/70 hover:text-white active:bg-white/5 transition">Cancel</button>
-      <button id="v-upd-action-btn" onclick="executeSoftwareUpdate()" class="py-3.5 text-[14px] font-bold text-[#F5DFB0] hover:text-white active:bg-white/5 transition">Update Now</button>
-    </div>
-  </div>
-</div>
-
-<!-- FULLSCREEN AUTOMATED FESTIVAL WISH SPLASH -->
+<!-- OWNER CUSTOM FULLSCREEN FESTIVAL / ANNOUNCEMENT SPLASH -->
 <div id="viraasat-festival-overlay">
   <div id="v-fest-art" class="v-fest-art"></div>
   <div class="v-fest-scrim"></div>
   <div class="v-fest-content">
-    <div id="v-fest-title" class="font-display font-extrabold text-[34px] leading-[1.08] tracking-tight text-white">Viraasat wishes you a Happy Diwali</div>
-    <p id="v-fest-sub" class="text-[14.5px] text-white/85 leading-relaxed mt-3 mb-7">May this festival of lights fill your home with joy, warmth, and cherished family memories.</p>
-    <button onclick="dismissFestivalWish()" class="v-fest-btn">Let’s Celebrate</button>
-    <button onclick="openFestivalCardFromSplash()" class="w-full mt-2.5 py-2.5 text-[12px] font-semibold text-[#F5DFB0]/90 hover:text-white transition">Create Festival Card &rarr;</button>
+    <div id="v-fest-title" class="font-display font-extrabold text-[32px] leading-[1.08] tracking-tight text-white"></div>
+    <p id="v-fest-sub" class="text-[14.5px] text-white/85 leading-relaxed mt-3 mb-7"></p>
+    <button id="v-fest-btn" onclick="dismissOwnerBroadcast()" class="v-fest-btn">Let’s Celebrate</button>
   </div>
 </div>
 
@@ -17251,24 +17252,6 @@ function openSettingsModal(forceTab) {
 
     ${tab === 'features' ? `
       <div class="space-y-2.5">
-        <!-- Auto Festival Wishes & Preview -->
-        <div class="p-3.5 rounded-2xl space-y-2.5" style="background:var(--bg-muted);">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="font-display font-semibold text-xs">Auto Festival Wishes</div>
-              <div class="text-[10.5px]" style="color:var(--text-muted);">Fullscreen animated wishes on Indian festivals</div>
-            </div>
-            <button onclick="state.ui.festivalWishes=(state.ui.festivalWishes===false?true:false); saveState(); openSettingsModal('features'); showToast(state.ui.festivalWishes?'Festival Wishes ON':'Festival Wishes OFF');" class="px-3 py-1 rounded-full text-[10px] font-semibold" style="${state.ui.festivalWishes!==false?'background:var(--obsidian);color:var(--bg-surface);':'background:rgba(125,125,125,0.16);'}">${state.ui.festivalWishes!==false?'ON':'OFF'}</button>
-          </div>
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-            <button onclick="closeModal(); showFestivalWish('diwali', true);" class="px-2.5 py-1.5 rounded-full text-[10px] font-semibold surface shrink-0">Diwali</button>
-            <button onclick="closeModal(); showFestivalWish('holi', true);" class="px-2.5 py-1.5 rounded-full text-[10px] font-semibold surface shrink-0">Holi</button>
-            <button onclick="closeModal(); showFestivalWish('eid', true);" class="px-2.5 py-1.5 rounded-full text-[10px] font-semibold surface shrink-0">Eid</button>
-            <button onclick="closeModal(); showFestivalWish('rakhi', true);" class="px-2.5 py-1.5 rounded-full text-[10px] font-semibold surface shrink-0">Rakhi</button>
-            <button onclick="closeModal(); showFestivalWish('newyear', true);" class="px-2.5 py-1.5 rounded-full text-[10px] font-semibold surface shrink-0">New Year</button>
-          </div>
-        </div>
-
         <!-- Privacy Vault PIN Lock -->
         <div class="p-3.5 rounded-2xl space-y-2.5" style="background:var(--bg-muted);">
           <div class="flex items-center justify-between">
@@ -17320,21 +17303,6 @@ function openSettingsModal(forceTab) {
 
     ${tab === 'vault' ? `
       <div class="space-y-3">
-        <!-- Software Update Checker & Preview -->
-        <div class="p-3.5 rounded-2xl space-y-2.5" style="background:var(--bg-muted);">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="font-display font-semibold text-xs">Software Update</div>
-              <div class="text-[10.5px]" style="color:var(--text-muted);">Installed: Viraasat v2.9.0 &bull; Auto-checks on launch</div>
-            </div>
-            <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold" style="background:var(--gold-soft); color:var(--gold);">v2.9</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="closeModal(); checkSoftwareUpdate(true);" class="py-2 rounded-xl text-[11px] font-semibold" style="background:var(--obsidian);color:var(--bg-surface);">Check Updates</button>
-            <button onclick="closeModal(); openSoftwareUpdatePopup(null, true);" class="py-2 rounded-xl text-[11px] font-semibold surface">Preview Popup</button>
-          </div>
-        </div>
-
         <!-- Vault Storage Overview -->
         <div class="grid grid-cols-3 gap-2 text-center">
           <div class="p-2.5 rounded-2xl" style="background:var(--bg-muted);">
@@ -17895,6 +17863,10 @@ function openOwnerKeyStudio() {
           Unlock Device (Owner)
         </button>
       </div>
+      <button onclick="openOwnerBroadcastStudio()" class="w-full py-3 rounded-2xl surface font-display font-bold text-xs tracking-wide flex items-center justify-center gap-2 active:scale-95 transition" style="border-color:rgba(200,169,126,0.48);">
+        <span class="w-2 h-2 rounded-full bg-[#C8A97E]"></span>
+        <span>Owner Fullscreen Festival / Image Broadcast</span>
+      </button>
       <div class="surface rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <div class="text-[10px] uppercase tracking-wider text-[#C8A97E] font-semibold">Change Owner Master Key</div>
@@ -18029,6 +18001,48 @@ function renderViraasatAIMessages() {
   let out = window._vaiHistory.map(m => {
     if (m.role === 'user') {
       return `<div class="vai-msg-user">${escapeHtml(m.content)}</div>`;
+    }
+    if (m.imageCard) {
+      const ic = m.imageCard;
+      return `<div class="w-full max-w-[300px] self-start">
+        <div class="cg-card-shell">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="cg-circle-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.6" fill="currentColor"/><path d="m21 15-4.5-4.5a2 2 0 0 0-2.8 0L6 18"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-display font-bold text-[13.5px] leading-tight truncate">Image Generation</div>
+                <div class="flex items-center gap-1 mt-1">
+                  <span class="cg-pill">Today</span>
+                  <span class="cg-pill">${escapeHtml(ic.dateStr)}</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="downloadVaiGeneratedImage('${escapeHtml(ic.url)}')" title="Download HD" class="cg-circle-icon active:scale-90 transition">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </button>
+          </div>
+          <div class="cg-hero-box">
+            <img src="${escapeHtml(ic.url)}" alt="AI Generated" class="w-full h-full object-cover" crossorigin="anonymous" onerror="this.style.opacity='0.3'" />
+            <div class="absolute top-3 right-2.5 flex flex-col gap-2">
+              <div class="cg-side-bubble"><img src="${escapeHtml(ic.url)}" class="w-full h-full object-cover"/></div>
+              <button onclick="useVaiImageInQrCard('${escapeHtml(ic.url)}')" title="Use in QR Invite Card" class="cg-side-bubble text-[9px] leading-tight px-1 text-center active:scale-90 transition">QR<br/>Card</button>
+            </div>
+            <div class="cg-bottom-glass">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-full bg-white/25 flex items-center justify-center shrink-0">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5" fill="currentColor"/><path d="m21 15-5-5L6 20"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-display font-bold text-[12px] leading-tight truncate">${escapeHtml(ic.title)}</div>
+                  <div class="text-[10px] text-white/85 line-clamp-2 leading-snug mt-0.5">${escapeHtml(ic.prompt)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
     }
     const pills = (m.actions && m.actions.length)
       ? `<div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t" style="border-color:var(--border-hairline);">${m.actions.map(a => `<span class="vai-action-pill">✓ ${escapeHtml(a)}</span>`).join('')}</div>`
@@ -18737,6 +18751,45 @@ async function submitViraasatAI() {
   window._vaiBusy = true;
   renderViraasatAIMessages();
 
+  // 1) Direct Clear Glass QR Invite Card intent
+  if (/\b(qr\s*card|invite\s*card|whatsapp\s*card|my\s*card|apna\s*card|mera\s*card|family\s*pass|qr\s*pass)\b/i.test(text)) {
+    window._vaiBusy = false;
+    if (orb) orb.classList.remove('sending');
+    window._vaiHistory.push({
+      role: 'assistant',
+      content: 'Clear Glass QR Invite Card Studio khol diya hai! Apni profile pic ya custom photo choose karo, Official Viraasat QR ke saath HD PNG bana kar seedha WhatsApp par bhej do.',
+      actions: ['Opened Clear Glass QR Invite Card']
+    });
+    renderViraasatAIMessages();
+    setTimeout(() => { closeViraasatAI(); openClearGlassInviteCardModal(); }, 350);
+    return;
+  }
+
+  // 2) Free AI Image Generation intent (Pollinations.ai — Zero extra API key needed!)
+  const imgMatch = text.match(/(?:generate|create|make|draw|banao|bana\s*do|bana\s*de)\s+(?:an?\s+)?(?:ai\s+)?(?:image|photo|picture|art|portrait|chibi|wallpaper|poster)(?:\s*(?:of|:|for|-)?\s*)(.*)/i)
+    || text.match(/^image\s*:\s*(.*)/i);
+  if (imgMatch && imgMatch[1] && imgMatch[1].trim().length > 2) {
+    const rawPrompt = imgMatch[1].trim();
+    const seed = Math.floor(Math.random() * 999999);
+    const imgUrl = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(rawPrompt) + '?width=768&height=864&nologo=true&seed=' + seed;
+    const todayStr = new Date().toLocaleDateString('en-IN', { day:'numeric', month:'long' });
+    const shortTitle = rawPrompt.split(/[,.;]/)[0].slice(0, 32);
+    window._vaiBusy = false;
+    if (orb) orb.classList.remove('sending');
+    window._vaiHistory.push({
+      role: 'assistant',
+      content: 'Generated image for: ' + rawPrompt,
+      imageCard: {
+        url: imgUrl,
+        title: shortTitle.charAt(0).toUpperCase() + shortTitle.slice(1),
+        prompt: rawPrompt,
+        dateStr: todayStr
+      }
+    });
+    renderViraasatAIMessages();
+    return;
+  }
+
   const payloadHistory = window._vaiHistory
     .slice(-10)
     .map(m => ({ role: m.role, content: m.content }));
@@ -18805,7 +18858,7 @@ render = function() {
 
 
 /* ============================================================================
-   DIRECT 1-TAP FAMILY ADD + WHATSAPP INVITE JOIN LINK
+   DIRECT 1-TAP FAMILY ADD + CLEAR GLASS QR INVITE CARD STUDIO
 ============================================================================ */
 let _quickAddCircle = 'family';
 let _quickAddTab = 'direct';
@@ -18822,10 +18875,6 @@ function openQuickFamilyAddModal(circle, forceTab) {
     : ['Mother', 'Father', 'Brother', 'Sister', 'Dada Ji', 'Dadi Ji', 'Spouse', 'Son', 'Daughter', 'Chacha Ji', 'Bua Ji', 'Cousin'];
   if (!relChips.includes(_quickAddRel)) _quickAddRel = relChips[0];
 
-  const famName = (state.members[0]?.name ? state.members[0].name.split(' ')[0] + ' Family' : 'Our Family');
-  const baseUrl = window.location.origin + window.location.pathname;
-  const joinUrl = `${baseUrl}?joinFamily=${encodeURIComponent(famName)}&circle=${encodeURIComponent(_quickAddCircle)}`;
-
   openModal(`
     <div class="space-y-3.5">
       <div class="flex items-start justify-between gap-2">
@@ -18838,49 +18887,35 @@ function openQuickFamilyAddModal(circle, forceTab) {
 
       <div class="grid grid-cols-2 gap-1.5 p-1 rounded-full surface">
         <button onclick="_quickAddTab='direct'; openQuickFamilyAddModal('${_quickAddCircle}','direct');" class="py-1.5 rounded-full text-[11px] font-semibold transition" style="${_quickAddTab==='direct'?'background:var(--obsidian);color:var(--bg-surface);':''}">Quick Direct Add</button>
-        <button onclick="_quickAddTab='invite'; openQuickFamilyAddModal('${_quickAddCircle}','invite');" class="py-1.5 rounded-full text-[11px] font-semibold transition" style="${_quickAddTab==='invite'?'background:var(--obsidian);color:var(--bg-surface);':''}">WhatsApp Invite Link</button>
+        <button onclick="openClearGlassInviteCardModal()" class="py-1.5 rounded-full text-[11px] font-semibold transition">My Clear Glass QR Card</button>
       </div>
 
-      ${_quickAddTab === 'direct' ? `
-        <div class="space-y-3">
-          <div>
-            <label class="text-[10px] uppercase tracking-wider opacity-65 font-semibold">Full Name</label>
-            <input id="qa-name" type="text" placeholder="e.g. Rajesh Sharma / Maa" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl surface text-sm outline-none" />
-          </div>
-          <div>
-            <label class="text-[10px] uppercase tracking-wider opacity-65 font-semibold">Tap Relation</label>
-            <div class="flex flex-wrap gap-1.5 mt-1.5">
-              ${relChips.map(r => `<button type="button" onclick="_quickAddRel='${r}'; document.getElementById('qa-rel').value='${r}'; document.querySelectorAll('.qa-rel-chip').forEach(b=>b.style.outline='none'); this.style.outline='1.5px solid var(--gold)';" class="qa-rel-chip px-2.5 py-1 rounded-full text-[11px] font-medium surface" style="${_quickAddRel===r?'outline:1.5px solid var(--gold);':''}">${r}</button>`).join('')}
-            </div>
-            <input id="qa-rel" type="text" value="${escapeHtml(_quickAddRel)}" placeholder="Or type custom relation..." class="w-full mt-2 px-3.5 py-2 rounded-xl surface text-xs outline-none" />
-          </div>
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl" style="background:var(--bg-muted);">
-            <div class="flex items-center gap-2.5">
-              <div id="qa-photo-prev" class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold overflow-hidden" style="background:linear-gradient(135deg,#E6D2B5,#C8A97E); color:#111;">
-                ${_quickAddPhoto ? `<img src="${_quickAddPhoto}" class="w-full h-full object-cover"/>` : '+'}
-              </div>
-              <div class="text-xs font-medium">Optional Photo</div>
-            </div>
-            <label class="px-3 py-1.5 rounded-full text-[11px] font-semibold surface cursor-pointer">
-              Upload
-              <input type="file" accept="image/*" class="hidden" onchange="handleQuickAddPhoto(event)"/>
-            </label>
-          </div>
-          <button onclick="saveQuickFamilyMember()" class="w-full py-3 rounded-2xl text-xs font-bold active:scale-95 transition" style="background:var(--obsidian);color:var(--bg-surface);">Add to Family Now</button>
+      <div class="space-y-3">
+        <div>
+          <label class="text-[10px] uppercase tracking-wider opacity-65 font-semibold">Full Name</label>
+          <input id="qa-name" type="text" placeholder="e.g. Rajesh Sharma / Maa" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl surface text-sm outline-none" />
         </div>
-      ` : `
-        <div class="space-y-3 text-center">
-          <div class="p-3.5 rounded-2xl space-y-2" style="background:var(--bg-muted);">
-            <div class="text-xs font-semibold">Send this link to any family member</div>
-            <div class="text-[11px] opacity-70 leading-snug">When they open Viraasat from this link, a 1-tap Join popup opens so they can add themselves directly.</div>
-            <div class="p-2.5 rounded-xl surface text-[10.5px] font-mono break-all select-all">${escapeHtml(joinUrl)}</div>
+        <div>
+          <label class="text-[10px] uppercase tracking-wider opacity-65 font-semibold">Tap Relation</label>
+          <div class="flex flex-wrap gap-1.5 mt-1.5">
+            ${relChips.map(r => `<button type="button" onclick="_quickAddRel='${r}'; document.getElementById('qa-rel').value='${r}'; document.querySelectorAll('.qa-rel-chip').forEach(b=>b.style.outline='none'); this.style.outline='1.5px solid var(--gold)';" class="qa-rel-chip px-2.5 py-1 rounded-full text-[11px] font-medium surface" style="${_quickAddRel===r?'outline:1.5px solid var(--gold);':''}">${r}</button>`).join('')}
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="copyDirectInviteLink('${escapeHtml(joinUrl)}')" class="py-3 rounded-2xl surface text-xs font-semibold">Copy Link</button>
-            <a href="https://wa.me/?text=${encodeURIComponent('Join our private family heirloom on Viraasat: ' + joinUrl)}" target="_blank" class="py-3 rounded-2xl text-xs font-bold flex items-center justify-center" style="background:var(--obsidian);color:var(--bg-surface);">Share on WhatsApp</a>
-          </div>
+          <input id="qa-rel" type="text" value="${escapeHtml(_quickAddRel)}" placeholder="Or type custom relation..." class="w-full mt-2 px-3.5 py-2 rounded-xl surface text-xs outline-none" />
         </div>
-      `}
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl" style="background:var(--bg-muted);">
+          <div class="flex items-center gap-2.5">
+            <div id="qa-photo-prev" class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold overflow-hidden" style="background:linear-gradient(135deg,#E6D2B5,#C8A97E); color:#111;">
+              ${_quickAddPhoto ? `<img src="${_quickAddPhoto}" class="w-full h-full object-cover"/>` : '+'}
+            </div>
+            <div class="text-xs font-medium">Optional Photo</div>
+          </div>
+          <label class="px-3 py-1.5 rounded-full text-[11px] font-semibold surface cursor-pointer">
+            Upload
+            <input type="file" accept="image/*" class="hidden" onchange="handleQuickAddPhoto(event)"/>
+          </label>
+        </div>
+        <button onclick="saveQuickFamilyMember()" class="w-full py-3 rounded-2xl text-xs font-bold active:scale-95 transition" style="background:var(--obsidian);color:var(--bg-surface);">Add to Family Now</button>
+      </div>
     </div>
   `);
 }
@@ -18897,9 +18932,10 @@ function handleQuickAddPhoto(e) {
   r.readAsDataURL(file);
 }
 
-function saveQuickFamilyMember() {
-  const name = (document.getElementById('qa-name')?.value || '').trim();
-  const rel = (document.getElementById('qa-rel')?.value || _quickAddRel || 'Family').trim();
+function saveQuickFamilyMember(overrideName, overrideRel, overrideCircle, overridePhoto) {
+  const name = (overrideName || document.getElementById('qa-name')?.value || '').trim();
+  const rel = (overrideRel || document.getElementById('qa-rel')?.value || _quickAddRel || 'Family').trim();
+  const circle = overrideCircle || _quickAddCircle || 'family';
   if (!name) { showToast('Please enter member name'); return; }
   const isElder = /dada|dadi|nana|nani|grand/i.test(rel);
   const isParent = /mom|mother|maa|dad|father|papa|chacha|bua|mama|masi|uncle|aunt/i.test(rel);
@@ -18911,11 +18947,11 @@ function saveQuickFamilyMember() {
     relation: rel,
     birthYear: isElder ? '1950' : (isParent ? '1975' : '2002'),
     gen,
-    circle: _quickAddCircle,
-    branch: _quickAddCircle === 'friends' ? 'Friends Circle' : 'Main Family',
+    circle,
+    branch: circle === 'friends' ? 'Friends Circle' : 'Main Family',
     initials,
     gradient: AVATAR_GRADIENTS[state.members.length % AVATAR_GRADIENTS.length],
-    photo: _quickAddPhoto || '',
+    photo: overridePhoto || _quickAddPhoto || '',
     quote: '',
     memories: []
   };
@@ -18927,307 +18963,546 @@ function saveQuickFamilyMember() {
   showToast(name + ' added directly to Viraasat!');
 }
 
-function copyDirectInviteLink(url) {
-  if (navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{});
-  showToast('Family Invite Link copied!');
+/* ============================================================================
+   CLEAR GLASS UI SHAREABLE QR INVITE CARD (PROFILE PIC / CUSTOM IMG + QR)
+============================================================================ */
+let _qrCardState = {
+  memberId: '',
+  name: '',
+  relation: 'Family Member',
+  circle: 'family',
+  photo: '',
+  code: ''
+};
+
+function _getOrInitQrCardState() {
+  const first = (state && state.members && state.members[0]) || { id:'', name:'Viraasat Member', relation:'Family', photo:'' };
+  if (!_qrCardState.name) {
+    _qrCardState.memberId = first.id || '';
+    _qrCardState.name = first.name || 'Viraasat Member';
+    _qrCardState.relation = first.relation || 'Family';
+    _qrCardState.photo = first.photo || '';
+  }
+  if (!_qrCardState.code) {
+    const savedCode = localStorage.getItem('viraasat_my_invite_code');
+    if (savedCode) {
+      _qrCardState.code = savedCode;
+    } else {
+      const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+      _qrCardState.code = 'VRS-' + rand;
+      localStorage.setItem('viraasat_my_invite_code', _qrCardState.code);
+    }
+  }
+  return _qrCardState;
+}
+
+function _buildDirectQrJoinUrl(card) {
+  const base = window.location.origin + window.location.pathname;
+  const q = new URLSearchParams({
+    addMember: '1',
+    name: card.name || 'Family Member',
+    rel: card.relation || 'Family',
+    circle: card.circle || 'family',
+    code: card.code || 'VRS-JOIN'
+  });
+  return base + '?' + q.toString();
+}
+
+function _getQrImageUrl(dataStr, size=240) {
+  return 'https://api.qrserver.com/v1/create-qr-code/?size=' + size + 'x' + size + '&margin=6&color=14151A&bgcolor=FFFFFF&data=' + encodeURIComponent(dataStr);
+}
+
+function openClearGlassInviteCardModal() {
+  playSoftClick();
+  const c = _getOrInitQrCardState();
+  const joinUrl = _buildDirectQrJoinUrl(c);
+  const qrSrc = _getQrImageUrl(joinUrl, 260);
+  const appIconSrc = APP_ICON_ASSETS[getResolvedAppIconKey()] || APP_ICON_ASSETS.classic;
+  const todayStr = new Date().toLocaleDateString('en-IN', { day:'numeric', month:'short' });
+
+  openModal(`
+    <div class="space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-[#B89563] font-semibold">Clear Glass Invite Pass</span>
+          <h3 class="font-display font-bold text-lg leading-tight">My Viraasat QR Card</h3>
+        </div>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full surface flex items-center justify-center text-xs">✕</button>
+      </div>
+
+      <!-- LIVE CLEAR GLASS UI CARD PREVIEW -->
+      <div class="cg-card-shell mx-auto max-w-[330px]">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="cg-circle-icon p-1.5 overflow-hidden">
+              <img src="${appIconSrc}" alt="Viraasat" class="w-full h-full object-contain" />
+            </div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-[14.5px] leading-tight truncate">${escapeHtml(c.name)}</div>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="cg-pill">${escapeHtml(c.code)}</span>
+                <span class="cg-pill">${escapeHtml(todayStr)}</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="exportClearGlassQrCard(false)" title="Save HD PNG" class="cg-circle-icon active:scale-90 transition">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </button>
+        </div>
+
+        <div class="cg-hero-box">
+          ${c.photo
+            ? `<img src="${escapeHtml(c.photo)}" alt="Profile" class="w-full h-full object-cover" crossorigin="anonymous" />`
+            : `<div class="w-full h-full flex items-center justify-center font-display font-extrabold text-6xl text-[#5F5480]" style="background:linear-gradient(145deg,#EFEAFE 0%,#D8CEF5 55%,#F7E2EE 100%);">${escapeHtml((c.name||'V').slice(0,2).toUpperCase())}</div>`
+          }
+          <!-- Right-side Floating Glass Bubbles -->
+          <div class="absolute top-3 right-3 flex flex-col gap-2">
+            <div class="cg-side-bubble p-1.5"><img src="${appIconSrc}" class="w-full h-full object-contain"/></div>
+            <div class="cg-side-bubble text-[9.5px] uppercase tracking-wide">${c.circle==='friends'?'PAL':'FAM'}</div>
+            <div class="cg-side-bubble text-[10.5px]">+${state.members.length}</div>
+          </div>
+
+          <!-- Bottom Frosted Clear Glass Capsule with Official Viraasat QR -->
+          <div class="cg-bottom-glass">
+            <div class="flex items-center gap-2.5">
+              <div class="w-[62px] h-[62px] rounded-2xl bg-white p-1 shrink-0 shadow-md overflow-hidden">
+                <img src="${qrSrc}" alt="Official Viraasat QR" class="w-full h-full object-contain" crossorigin="anonymous" />
+              </div>
+              <div class="min-w-0 flex-1 text-left">
+                <div class="text-[9.5px] uppercase tracking-[0.14em] text-white/85 font-bold">Official Viraasat QR</div>
+                <div class="font-display font-bold text-[14px] leading-tight truncate mt-0.5">${escapeHtml(c.name)}</div>
+                <div class="text-[10.5px] text-white/90 truncate">${escapeHtml(c.relation)} &bull; <span class="font-mono font-bold">${escapeHtml(c.code)}</span></div>
+                <div class="text-[9px] text-white/75 mt-0.5">Scan QR to add directly</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK CONTROLS: PICK MEMBER / CUSTOM IMAGE / NAME -->
+      <div class="space-y-2.5 p-3 rounded-2xl" style="background:var(--bg-muted);">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          ${state.members.slice(0, 8).map(m => `
+            <button onclick="selectQrCardMember('${m.id}')" class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold surface shrink-0" style="${c.memberId===m.id?'outline:1.5px solid var(--gold);':''}">${escapeHtml(m.name.split(' ')[0])}</button>
+          `).join('')}
+          <label class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold shrink-0 cursor-pointer" style="background:var(--obsidian);color:var(--bg-surface);">
+            + Custom Photo
+            <input type="file" accept="image/*" class="hidden" onchange="handleQrCardCustomPhoto(event)" />
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" value="${escapeHtml(c.name)}" onchange="_qrCardState.name=this.value.trim()||'Member'; openClearGlassInviteCardModal();" placeholder="Your Name" class="px-3 py-2 rounded-xl surface text-xs outline-none" />
+          <input type="text" value="${escapeHtml(c.relation)}" onchange="_qrCardState.relation=this.value.trim()||'Family'; openClearGlassInviteCardModal();" placeholder="Relation" class="px-3 py-2 rounded-xl surface text-xs outline-none" />
+        </div>
+      </div>
+
+      <!-- SHARE & DOWNLOAD ACTIONS -->
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="exportClearGlassQrCard(false)" class="py-3 rounded-2xl surface text-xs font-bold active:scale-95 transition">Download HD Card</button>
+        <button onclick="exportClearGlassQrCard(true)" class="py-3 rounded-2xl text-xs font-bold active:scale-95 transition" style="background:var(--obsidian);color:var(--bg-surface);">Share on WhatsApp</button>
+      </div>
+    </div>
+  `);
+}
+
+function selectQrCardMember(id) {
+  const m = state.members.find(x => x.id === id);
+  if (!m) return;
+  _qrCardState.memberId = m.id;
+  _qrCardState.name = m.name;
+  _qrCardState.relation = m.relation || 'Family';
+  _qrCardState.circle = m.circle || 'family';
+  _qrCardState.photo = m.photo || '';
+  openClearGlassInviteCardModal();
+}
+
+function handleQrCardCustomPhoto(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    _qrCardState.photo = r.result;
+    _qrCardState.memberId = '';
+    openClearGlassInviteCardModal();
+  };
+  r.readAsDataURL(file);
+}
+
+function useVaiImageInQrCard(imgUrl) {
+  _getOrInitQrCardState();
+  _qrCardState.photo = imgUrl;
+  closeViraasatAI();
+  openClearGlassInviteCardModal();
+}
+
+function downloadVaiGeneratedImage(imgUrl) {
+  const a = document.createElement('a');
+  a.href = imgUrl;
+  a.target = '_blank';
+  a.download = 'viraasat-ai-image.png';
+  a.click();
+  showToast('Opening HD Image...');
+}
+
+async function exportClearGlassQrCard(shareWhatsapp=false) {
+  const c = _getOrInitQrCardState();
+  const joinUrl = _buildDirectQrJoinUrl(c);
+  const qrSrc = _getQrImageUrl(joinUrl, 320);
+  const appIconSrc = APP_ICON_ASSETS[getResolvedAppIconKey()] || APP_ICON_ASSETS.classic;
+  const todayStr = new Date().toLocaleDateString('en-IN', { day:'numeric', month:'short' });
+
+  showToast('Rendering Clear Glass QR Card...');
+
+  const loadImg = (src) => new Promise((resolve) => {
+    if (!src) return resolve(null);
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+
+  const [photoImg, qrImg, iconImg] = await Promise.all([
+    loadImg(c.photo),
+    loadImg(qrSrc),
+    loadImg(appIconSrc)
+  ]);
+
+  const W = 900, H = 1120;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  const rrect = (x, y, w, h, r) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  };
+
+  // Soft Apple studio backdrop
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, '#F5F4F8');
+  bgGrad.addColorStop(1, '#E9E6F2');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Outer Clear Glass Card Shell
+  ctx.save();
+  ctx.shadowColor = 'rgba(20, 22, 40, 0.14)';
+  ctx.shadowBlur = 44;
+  ctx.shadowOffsetY = 20;
+  rrect(44, 44, W - 88, H - 88, 68);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+  ctx.fill();
+  ctx.restore();
+  rrect(44, 44, W - 88, H - 88, 68);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  // Top Header: Circular Icon + Name + Pills
+  ctx.save();
+  ctx.beginPath(); ctx.arc(124, 130, 44, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+  ctx.strokeStyle = 'rgba(20,21,26,0.08)'; ctx.lineWidth = 2; ctx.stroke();
+  if (iconImg) ctx.drawImage(iconImg, 92, 98, 64, 64);
+  ctx.restore();
+
+  ctx.fillStyle = '#14151A';
+  ctx.font = '700 36px Outfit, -apple-system, sans-serif';
+  ctx.fillText(c.name.slice(0, 22), 190, 122);
+
+  // Pills: Invite Code & Date
+  const drawPill = (text, x, y) => {
+    ctx.font = '600 22px Outfit, -apple-system, sans-serif';
+    const tw = ctx.measureText(text).width;
+    rrect(x, y, tw + 34, 40, 20);
+    ctx.fillStyle = 'rgba(20,21,26,0.07)';
+    ctx.fill();
+    ctx.fillStyle = '#383A44';
+    ctx.fillText(text, x + 17, y + 27);
+    return tw + 46;
+  };
+  const w1 = drawPill(c.code, 190, 138);
+  drawPill(todayStr, 190 + w1, 138);
+
+  // Top-right badge pill
+  ctx.save();
+  ctx.beginPath(); ctx.arc(W - 124, 130, 40, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+  ctx.fillStyle = '#14151A'; ctx.font = '700 28px Outfit, sans-serif';
+  ctx.textAlign = 'center'; ctx.fillText('↗', W - 124, 140);
+  ctx.restore();
+
+  // Main Hero Image Frame
+  const hx = 78, hy = 216, hw = W - 156, hh = 826;
+  ctx.save();
+  rrect(hx, hy, hw, hh, 52);
+  ctx.clip();
+  if (photoImg) {
+    const scale = Math.max(hw / photoImg.width, hh / photoImg.height);
+    const dw = photoImg.width * scale, dh = photoImg.height * scale;
+    ctx.drawImage(photoImg, hx + (hw - dw) / 2, hy + (hh - dh) / 2, dw, dh);
+  } else {
+    const pGrad = ctx.createLinearGradient(hx, hy, hx + hw, hy + hh);
+    pGrad.addColorStop(0, '#ECE7FE'); pGrad.addColorStop(0.55, '#D7CCF5'); pGrad.addColorStop(1, '#F6DFEC');
+    ctx.fillStyle = pGrad; ctx.fillRect(hx, hy, hw, hh);
+    ctx.fillStyle = '#5D5182'; ctx.font = '800 180px Outfit, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText((c.name || 'V').slice(0, 2).toUpperCase(), hx + hw / 2, hy + hh * 0.48);
+    ctx.textAlign = 'left';
+  }
+
+  // Subtle dark scrim at bottom for Clear Glass readability
+  const scrim = ctx.createLinearGradient(0, hy + hh - 300, 0, hy + hh);
+  scrim.addColorStop(0, 'rgba(18,16,28,0)');
+  scrim.addColorStop(1, 'rgba(18,16,28,0.52)');
+  ctx.fillStyle = scrim;
+  ctx.fillRect(hx, hy + hh - 300, hw, 300);
+
+  // Floating Clear Glass Bottom Capsule
+  const bx = hx + 28, by = hy + hh - 216, bw = hw - 56, bh = 188;
+  rrect(bx, by, bw, bh, 42);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.30)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.68)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Official Viraasat Scannable QR Box inside glass capsule
+  rrect(bx + 20, by + 20, 148, 148, 26);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  if (qrImg) ctx.drawImage(qrImg, bx + 28, by + 28, 132, 132);
+
+  // Text inside bottom capsule
+  ctx.fillStyle = 'rgba(255,255,255,0.88)';
+  ctx.font = '700 19px Outfit, sans-serif';
+  ctx.fillText('OFFICIAL VIRAASAT QR', bx + 192, by + 56);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 34px Outfit, sans-serif';
+  ctx.fillText(c.name.slice(0, 18), bx + 192, by + 98);
+  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  ctx.font = '600 23px Outfit, sans-serif';
+  ctx.fillText(c.relation + '  •  ' + c.code, bx + 192, by + 132);
+  ctx.fillStyle = 'rgba(255,255,255,0.78)';
+  ctx.font = '500 19px Outfit, sans-serif';
+  ctx.fillText('Scan QR to add directly in Viraasat', bx + 192, by + 162);
+  ctx.restore();
+
+  canvas.toBlob(async (blob) => {
+    if (!blob) return;
+    const file = new File([blob], 'viraasat-qr-card.png', { type: 'image/png' });
+    const msgText = `Scan my official Viraasat QR Card or tap to add me directly: ${joinUrl}`;
+    if (shareWhatsapp && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ title: 'Viraasat Family QR Card', text: msgText, files: [file] });
+        return;
+      } catch (e) {}
+    }
+    const dlUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = dlUrl;
+    a.download = `Viraasat-${(c.name||'Card').replace(/\s+/g,'-')}.png`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(dlUrl), 3000);
+    if (shareWhatsapp) {
+      window.open('https://wa.me/?text=' + encodeURIComponent(msgText), '_blank');
+      showToast('Card downloaded! Attach it in WhatsApp.');
+    } else {
+      showToast('Clear Glass QR Card saved!');
+    }
+  }, 'image/png');
 }
 
 function checkIncomingFamilyJoinUrl() {
   try {
     const params = new URLSearchParams(window.location.search);
-    const joinFam = params.get('joinFamily');
-    if (!joinFam) return;
-    const circle = params.get('circle') || 'family';
-    setTimeout(() => {
-      openQuickFamilyAddModal(circle, 'direct');
-      showToast('Welcome to ' + joinFam + '! Add yourself below.');
+    if (params.get('addMember') === '1') {
+      const name = params.get('name') || 'Family Member';
+      const rel = params.get('rel') || 'Family';
+      const circle = params.get('circle') || 'family';
+      const code = params.get('code') || 'VRS-QR';
       window.history.replaceState({}, document.title, window.location.pathname);
-    }, 900);
+      setTimeout(() => {
+        openModal(`
+          <div class="space-y-4 text-center">
+            <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center font-display font-bold text-2xl text-[#111]" style="background:linear-gradient(135deg,#F2D6A2,#C8A97E);">${escapeHtml(name.slice(0,2).toUpperCase())}</div>
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold" style="background:var(--gold-soft); color:var(--gold);">${escapeHtml(code)}</span>
+              <h3 class="font-display font-bold text-xl mt-2">Add ${escapeHtml(name)}?</h3>
+              <p class="text-xs opacity-75 mt-1">Scanned via Official Viraasat QR (${escapeHtml(rel)})</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="closeModal()" class="py-3 rounded-2xl surface text-xs font-semibold">Cancel</button>
+              <button onclick="saveQuickFamilyMember('${escapeHtml(name).replace(/'/g,"\\'")}', '${escapeHtml(rel).replace(/'/g,"\\'")}', '${escapeHtml(circle)}')" class="py-3 rounded-2xl text-xs font-bold" style="background:var(--obsidian);color:var(--bg-surface);">Add Directly</button>
+            </div>
+          </div>
+        `);
+      }, 750);
+    }
   } catch (e) {}
 }
 
 /* ============================================================================
-   AUTO SOFTWARE UPDATE POPUP (CHECKS version.json ON APP OPEN)
+   OWNER-ONLY CUSTOM FULLSCREEN BROADCAST STUDIO (ZERO-SERVER broadcast.json)
 ============================================================================ */
-const VIRAASAT_APP_VERSION = '2.9.0';
-let _pendingUpdateData = null;
+let _ownerBroadcastDraft = {
+  active: true,
+  id: 'festival-' + new Date().toISOString().slice(0, 10),
+  imageUrl: '',
+  title: 'Viraasat wishes you a Happy Diwali',
+  subtitle: 'May this festival of lights fill your home with joy, warmth, and cherished family memories.',
+  buttonText: "Let's Celebrate"
+};
 
-function compareSemver(a, b) {
-  const pa = String(a || '0').split('.').map(n => parseInt(n, 10) || 0);
-  const pb = String(b || '0').split('.').map(n => parseInt(n, 10) || 0);
-  for (let i = 0; i < 3; i++) {
-    if ((pa[i] || 0) > (pb[i] || 0)) return 1;
-    if ((pa[i] || 0) < (pb[i] || 0)) return -1;
-  }
-  return 0;
+function openOwnerBroadcastStudio() {
+  playSoftClick();
+  const d = _ownerBroadcastDraft;
+  openModal(`
+    <div class="space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-[#C8A97E] font-semibold">Owner Exclusive</span>
+          <h3 class="font-display font-bold text-lg">Fullscreen Broadcast Studio</h3>
+        </div>
+        <button onclick="openOwnerKeyStudio()" class="px-2.5 py-1 rounded-full surface text-[10.5px] font-semibold">Back</button>
+      </div>
+      <p class="text-[11px] opacity-75 leading-snug">Set any custom image &amp; wish for any festival. Download <b>broadcast.json</b> and push to GitHub/Vercel — every Viraasat user will see it fullscreen on open.</p>
+
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between p-2.5 rounded-2xl" style="background:var(--bg-muted);">
+          <span class="text-xs font-semibold">Broadcast Active (Show to Users)</span>
+          <button onclick="_ownerBroadcastDraft.active=!_ownerBroadcastDraft.active; openOwnerBroadcastStudio();" class="px-3 py-1 rounded-full text-[10.5px] font-bold" style="${d.active?'background:var(--obsidian);color:var(--bg-surface);':'background:rgba(128,128,128,0.2);'}">${d.active?'ACTIVE':'OFF'}</button>
+        </div>
+
+        <div>
+          <label class="text-[10px] uppercase tracking-wider opacity-65 font-semibold">Custom Image URL (or Upload for Preview)</label>
+          <div class="flex gap-2 mt-1">
+            <input id="ob-img-url" type="text" value="${escapeHtml(d.imageUrl)}" onchange="_ownerBroadcastDraft.imageUrl=this.value.trim();" placeholder="e.g. ./festival.jpg or https://..." class="flex-1 px-3 py-2 rounded-xl surface text-xs outline-none" />
+            <label class="px-3 py-2 rounded-xl surface text-[11px] font-semibold cursor-pointer shrink-0">
+              Pick
+              <input type="file" accept="image/*" class="hidden" onchange="handleOwnerBroadcastImagePick(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[10px] uppercase tracking-wider opacity-65 font-semibold">Headline Title</label>
+          <input id="ob-title" type="text" value="${escapeHtml(d.title)}" onchange="_ownerBroadcastDraft.title=this.value;" class="w-full mt-1 px-3 py-2 rounded-xl surface text-xs outline-none" />
+        </div>
+
+        <div>
+          <label class="text-[10px] uppercase tracking-wider opacity-65 font-semibold">Wish Message</label>
+          <textarea id="ob-sub" rows="2" onchange="_ownerBroadcastDraft.subtitle=this.value;" class="w-full mt-1 px-3 py-2 rounded-xl surface text-xs outline-none">${escapeHtml(d.subtitle)}</textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[10px] uppercase tracking-wider opacity-65 font-semibold">Button Text</label>
+            <input id="ob-btn" type="text" value="${escapeHtml(d.buttonText)}" onchange="_ownerBroadcastDraft.buttonText=this.value;" class="w-full mt-1 px-3 py-2 rounded-xl surface text-xs outline-none" />
+          </div>
+          <div>
+            <label class="text-[10px] uppercase tracking-wider opacity-65 font-semibold">Unique Event ID</label>
+            <input id="ob-id" type="text" value="${escapeHtml(d.id)}" onchange="_ownerBroadcastDraft.id=this.value.trim();" class="w-full mt-1 px-3 py-2 rounded-xl surface text-xs font-mono outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="previewOwnerBroadcast()" class="py-3 rounded-2xl surface text-xs font-bold active:scale-95 transition">Preview Fullscreen</button>
+        <button onclick="downloadOwnerBroadcastJson()" class="py-3 rounded-2xl text-xs font-bold active:scale-95 transition" style="background:linear-gradient(135deg,#F2D6A2,#C8A97E); color:#111;">Export broadcast.json</button>
+      </div>
+    </div>
+  `);
 }
 
-async function checkSoftwareUpdate(manual=false) {
-  try {
-    const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) {
-      if (manual) showToast('You are on the latest Viraasat v' + VIRAASAT_APP_VERSION);
-      return;
-    }
-    const data = await res.json();
-    if (data && data.version && compareSemver(data.version, VIRAASAT_APP_VERSION) > 0) {
-      openSoftwareUpdatePopup(data, false);
-    } else if (manual) {
-      showToast('Viraasat v' + VIRAASAT_APP_VERSION + ' is up to date');
-    }
-  } catch (e) {
-    if (manual) showToast('Viraasat v' + VIRAASAT_APP_VERSION + ' is up to date');
-  }
-}
-
-function openSoftwareUpdatePopup(data, isPreview=false) {
-  const info = data || {
-    version: '2.9.0',
-    title: 'Software Update',
-    subtitle: isPreview ? 'Downloading Viraasat 2.9...' : 'Viraasat 2.9 is ready to install',
-    bannerHeadline: 'Direct Family Add, New Icons & Festival Wishes',
-    apkUrl: 'https://github.com/izonixgupta-ux/Viraasat-app/releases/download/v2.8/Viraasat.apk',
-    features: [
-      'Direct Family Add & WhatsApp Join Link so relatives join in 1 tap.',
-      'New Liquid Prism & GTA 6 Vice Edition in-app icons.',
-      'Automated fullscreen Indian Festival Wishes on Diwali, Holi, Eid & more.'
-    ]
+function handleOwnerBroadcastImagePick(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    _ownerBroadcastDraft.imageUrl = r.result;
+    const inp = document.getElementById('ob-img-url');
+    if (inp) inp.value = r.result;
+    showToast('Custom image loaded for preview!');
   };
-  _pendingUpdateData = info;
-  const ov = document.getElementById('viraasat-update-overlay');
-  if (!ov) return;
-  document.getElementById('v-upd-title').textContent = info.title || 'Software Update';
-  document.getElementById('v-upd-sub').textContent = info.subtitle || ('Viraasat ' + info.version + ' Available');
-  document.getElementById('v-upd-ver-pill').textContent = 'v' + info.version;
-  document.getElementById('v-upd-banner-head').textContent = info.bannerHeadline || 'New Viraasat Update Ready';
-  document.getElementById('v-upd-features').innerHTML = (info.features || []).map(f => `<li class="flex items-start gap-2"><span class="text-[#F5DFB0] mt-0.5">&bull;</span><span>${escapeHtml(f)}</span></li>`).join('');
-  const bar = document.getElementById('v-upd-bar');
-  if (bar) bar.style.width = isPreview ? '38%' : '0%';
-  const btn = document.getElementById('v-upd-action-btn');
-  if (btn) { btn.textContent = 'Update Now'; btn.disabled = false; }
-  ov.classList.add('open');
+  r.readAsDataURL(file);
 }
 
-function closeSoftwareUpdatePopup() {
-  const ov = document.getElementById('viraasat-update-overlay');
-  if (ov) ov.classList.remove('open');
+function _syncOwnerBroadcastDraftFromInputs() {
+  const g = (id) => document.getElementById(id);
+  if (g('ob-img-url')) _ownerBroadcastDraft.imageUrl = g('ob-img-url').value.trim();
+  if (g('ob-title')) _ownerBroadcastDraft.title = g('ob-title').value;
+  if (g('ob-sub')) _ownerBroadcastDraft.subtitle = g('ob-sub').value;
+  if (g('ob-btn')) _ownerBroadcastDraft.buttonText = g('ob-btn').value;
+  if (g('ob-id')) _ownerBroadcastDraft.id = g('ob-id').value.trim() || ('event-' + Date.now());
 }
 
-function executeSoftwareUpdate() {
-  const bar = document.getElementById('v-upd-bar');
-  const sub = document.getElementById('v-upd-sub');
-  const btn = document.getElementById('v-upd-action-btn');
-  const ver = (_pendingUpdateData && _pendingUpdateData.version) || '2.9';
-  if (btn) { btn.textContent = 'Updating...'; btn.disabled = true; }
-  if (sub) sub.textContent = 'Downloading Viraasat ' + ver + '...';
-  if (bar) bar.style.width = '30%';
-  setTimeout(() => { if (bar) bar.style.width = '72%'; }, 420);
-  setTimeout(() => {
-    if (bar) bar.style.width = '100%';
-    if (sub) sub.textContent = 'Installing Viraasat ' + ver + '...';
-    const isAndroidApk = /wv|Android.*Version\/4/i.test(navigator.userAgent);
-    if (isAndroidApk && _pendingUpdateData && _pendingUpdateData.apkUrl) {
-      window.location.href = _pendingUpdateData.apkUrl;
-    } else if ('caches' in window) {
-      caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).finally(() => {
-        window.location.reload(true);
-      });
-    } else {
-      window.location.reload(true);
-    }
-  }, 1150);
+function previewOwnerBroadcast() {
+  _syncOwnerBroadcastDraftFromInputs();
+  closeModal();
+  showOwnerBroadcastSplash(_ownerBroadcastDraft, true);
 }
 
-/* ============================================================================
-   AUTOMATED FULLSCREEN INDIAN FESTIVAL WISH SPLASH (2026 - 2028)
-============================================================================ */
-const FESTIVAL_THEMES = {
-  diwali: {
-    name: 'Diwali',
-    title: 'Viraasat wishes you a Happy Diwali',
-    sub: 'May this festival of lights fill your home with joy, warmth, and cherished family memories.',
-    cardTag: 'SHUBH DEEPAWALI',
-    art: `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
-      <defs>
-        <linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF5E62"/><stop offset="42%" stop-color="#FF9966"/><stop offset="70%" stop-color="#FFD166"/><stop offset="100%" stop-color="#2D1537"/></linearGradient>
-        <radialGradient id="fSun" cx="50%" cy="42%" r="28%"><stop offset="0%" stop-color="#FFF7D1"/><stop offset="50%" stop-color="#FFAE52" stop-opacity="0.7"/><stop offset="100%" stop-color="#FF5E62" stop-opacity="0"/></radialGradient>
-        <linearGradient id="fArch" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9E2A2B"/><stop offset="100%" stop-color="#2A1228"/></linearGradient>
-      </defs>
-      <rect width="400" height="800" fill="url(#fSky)"/>
-      <circle cx="200" cy="320" r="140" fill="url(#fSun)"/>
-      <path d="M0 0 H400 V800 H0 Z M52 800 V270 Q52 90 200 45 Q348 90 348 270 V800 Z" fill="url(#fArch)" fill-rule="evenodd" opacity="0.92"/>
-      <path d="M52 270 Q52 90 200 45 Q348 90 348 270" fill="none" stroke="#FFBE6B" stroke-width="4" opacity="0.75"/>
-      <rect x="60" y="340" width="95" height="260" fill="#3A1C4A" opacity="0.85"/>
-      <rect x="255" y="365" width="90" height="240" fill="#2F163E" opacity="0.85"/>
-      <ellipse cx="200" cy="520" rx="18" ry="8" fill="#B84A27"/>
-      <path d="M200 482 Q212 504 200 518 Q188 504 200 482 Z" fill="#FFE680"/>
-      <circle cx="200" cy="500" r="34" fill="#FFD166" opacity="0.28"/>
-      <circle cx="110" cy="545" r="5" fill="#FFE680"/><circle cx="290" cy="545" r="5" fill="#FFE680"/>
-      <circle cx="155" cy="575" r="4" fill="#FFE680"/><circle cx="245" cy="575" r="4" fill="#FFE680"/>
-    </svg>`
-  },
-  holi: {
-    name: 'Holi',
-    title: 'Viraasat wishes you a Happy Holi',
-    sub: 'May your home bloom with vibrant colours, sweet gujiyas, and endless laughter together.',
-    cardTag: 'HAPPY HOLI',
-    art: `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
-      <rect width="400" height="800" fill="#1E102E"/>
-      <circle cx="90" cy="190" r="170" fill="#FF2E93" opacity="0.72"/>
-      <circle cx="320" cy="240" r="185" fill="#FFBE0B" opacity="0.68"/>
-      <circle cx="140" cy="430" r="190" fill="#3A86FF" opacity="0.62"/>
-      <circle cx="300" cy="510" r="165" fill="#06D6A0" opacity="0.58"/>
-      <circle cx="200" cy="290" r="110" fill="#FFFFFF" opacity="0.22"/>
-    </svg>`
-  },
-  eid: {
-    name: 'Eid Mubarak',
-    title: 'Viraasat wishes you Eid Mubarak',
-    sub: 'May peace, barakah, and togetherness illuminate your family home today and always.',
-    cardTag: 'EID MUBARAK',
-    art: `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
-      <defs><linearGradient id="eSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#071929"/><stop offset="60%" stop-color="#0F354C"/><stop offset="100%" stop-color="#0A1822"/></linearGradient></defs>
-      <rect width="400" height="800" fill="url(#eSky)"/>
-      <path d="M235 155 A78 78 0 1 0 285 285 A62 62 0 1 1 235 155 Z" fill="#F5DFB0"/>
-      <circle cx="110" cy="140" r="3" fill="#FFF3D1"/><circle cx="310" cy="120" r="2.5" fill="#FFF3D1"/><circle cx="80" cy="280" r="2" fill="#FFF3D1"/><circle cx="330" cy="260" r="3" fill="#FFF3D1"/>
-      <path d="M120 0 V180" stroke="#DFC092" stroke-width="1.5" opacity="0.6"/><rect x="108" y="180" width="24" height="36" rx="10" fill="#F5DFB0" opacity="0.88"/>
-      <path d="M290 0 V135" stroke="#DFC092" stroke-width="1.5" opacity="0.6"/><rect x="280" y="135" width="20" height="30" rx="8" fill="#F5DFB0" opacity="0.82"/>
-    </svg>`
-  },
-  rakhi: {
-    name: 'Raksha Bandhan',
-    title: 'Viraasat wishes you a Happy Raksha Bandhan',
-    sub: 'Celebrating the timeless bond of love, protection, and childhood memories that never fade.',
-    cardTag: 'HAPPY RAKSHA BANDHAN',
-    art: `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
-      <defs><linearGradient id="rBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6A1B4D"/><stop offset="55%" stop-color="#B83B5E"/><stop offset="100%" stop-color="#2D0E24"/></linearGradient></defs>
-      <rect width="400" height="800" fill="url(#rBg)"/>
-      <path d="M0 300 Q200 245 400 300" fill="none" stroke="#F5DFB0" stroke-width="7" opacity="0.85"/>
-      <circle cx="200" cy="272" r="56" fill="#F5DFB0" opacity="0.22"/>
-      <circle cx="200" cy="272" r="38" fill="#FF9E44" stroke="#FFF3D1" stroke-width="4"/>
-      <circle cx="200" cy="272" r="16" fill="#B83B5E"/>
-    </svg>`
-  },
-  newyear: {
-    name: 'New Year',
-    title: 'Viraasat wishes you a Happy New Year',
-    sub: 'Here is to another beautiful year of family milestones, stories, and blessings together.',
-    cardTag: 'HAPPY NEW YEAR',
-    art: `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
-      <rect width="400" height="800" fill="#0B1021"/>
-      <circle cx="130" cy="220" r="120" fill="#F5DFB0" opacity="0.22"/>
-      <circle cx="285" cy="290" r="145" fill="#9D7BFF" opacity="0.24"/>
-      <g stroke="#F5DFB0" stroke-width="2.5" stroke-linecap="round" opacity="0.85">
-        <line x1="130" y1="160" x2="130" y2="280"/><line x1="70" y1="220" x2="190" y2="220"/>
-        <line x1="88" y1="178" x2="172" y2="262"/><line x1="172" y1="178" x2="88" y2="262"/>
-      </g>
-      <g stroke="#FFD166" stroke-width="2.2" stroke-linecap="round" opacity="0.8">
-        <line x1="285" y1="225" x2="285" y2="355"/><line x1="220" y1="290" x2="350" y2="290"/>
-      </g>
-    </svg>`
-  },
-  lohri: {
-    name: 'Lohri',
-    title: 'Viraasat wishes you a Happy Lohri',
-    sub: 'May the warmth of the Lohri bonfire bring abundance, health, and joy to your entire family.',
-    cardTag: 'HAPPY LOHRI',
-    art: `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
-      <rect width="400" height="800" fill="#1C0C14"/>
-      <circle cx="200" cy="370" r="175" fill="#FF6B35" opacity="0.35"/>
-      <path d="M200 220 Q275 340 200 450 Q125 340 200 220 Z" fill="#FF9F1C"/>
-      <path d="M200 285 Q245 365 200 440 Q155 365 200 285 Z" fill="#FFE66D"/>
-    </svg>`
-  },
-  independence: {
-    name: 'Independence Day',
-    title: 'Viraasat wishes you a Happy Independence Day',
-    sub: 'Celebrating pride, unity, and the cherished heritage we pass down to every generation.',
-    cardTag: 'HAPPY INDEPENDENCE DAY',
-    art: `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
-      <rect width="400" height="270" fill="#FF9933" opacity="0.88"/>
-      <rect y="270" width="400" height="260" fill="#F8F9FA" opacity="0.92"/>
-      <rect y="530" width="400" height="270" fill="#138808" opacity="0.88"/>
-      <circle cx="200" cy="400" r="54" fill="none" stroke="#000080" stroke-width="5"/>
-    </svg>`
-  }
-};
+function downloadOwnerBroadcastJson() {
+  _syncOwnerBroadcastDraftFromInputs();
+  const payload = JSON.stringify(_ownerBroadcastDraft, null, 2);
+  const blob = new Blob([payload], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'broadcast.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  showToast('broadcast.json downloaded! Upload to GitHub/Vercel.');
+}
 
-// Built-in Indian Festival Calendar (YYYY-MM-DD -> festival key)
-const INDIAN_FESTIVAL_DATES = {
-  '2026-11-08': 'diwali',
-  '2026-11-24': 'eid',
-  '2026-12-25': 'newyear',
-  '2027-01-01': 'newyear',
-  '2027-01-13': 'lohri',
-  '2027-01-26': 'independence',
-  '2027-03-22': 'holi',
-  '2027-03-10': 'eid',
-  '2027-08-15': 'independence',
-  '2027-08-17': 'rakhi',
-  '2027-10-29': 'diwali',
-  '2028-01-01': 'newyear',
-  '2028-01-13': 'lohri',
-  '2028-03-11': 'holi',
-  '2028-08-15': 'independence',
-  '2028-10-17': 'diwali'
-};
-
-let _activeFestivalKey = 'diwali';
-
-function showFestivalWish(key, isPreview=false) {
-  const f = FESTIVAL_THEMES[key] || FESTIVAL_THEMES.diwali;
-  _activeFestivalKey = key;
+let _activeBroadcastId = '';
+function showOwnerBroadcastSplash(data, isPreview=false) {
+  if (!data || (!isPreview && !data.active)) return;
   const ov = document.getElementById('viraasat-festival-overlay');
   if (!ov) return;
-  document.getElementById('v-fest-art').innerHTML = f.art;
-  document.getElementById('v-fest-title').textContent = f.title;
-  document.getElementById('v-fest-sub').textContent = f.sub;
+  _activeBroadcastId = data.id || 'owner-broadcast';
+  const art = document.getElementById('v-fest-art');
+  if (art) {
+    art.innerHTML = data.imageUrl
+      ? `<img src="${escapeHtml(data.imageUrl)}" alt="Viraasat Broadcast" />`
+      : `<div class="w-full h-full" style="background:radial-gradient(circle at 50% 35%, #5C3A21 0%, #140B18 75%);"></div>`;
+  }
+  const tEl = document.getElementById('v-fest-title');
+  const sEl = document.getElementById('v-fest-sub');
+  const bEl = document.getElementById('v-fest-btn');
+  if (tEl) tEl.textContent = data.title || '';
+  if (sEl) sEl.textContent = data.subtitle || '';
+  if (bEl) bEl.textContent = data.buttonText || "Let's Celebrate";
   ov.classList.add('open');
-  if (!isPreview) {
-    const today = new Date().toISOString().slice(0, 10);
-    localStorage.setItem('viraasat_last_festival_shown', today + '_' + key);
+  if (!isPreview && _activeBroadcastId) {
+    localStorage.setItem('viraasat_seen_broadcast', _activeBroadcastId);
   }
 }
 
-function dismissFestivalWish() {
+function dismissOwnerBroadcast() {
   playSoftClick();
   const ov = document.getElementById('viraasat-festival-overlay');
   if (ov) ov.classList.remove('open');
 }
 
-function openFestivalCardFromSplash() {
-  const f = FESTIVAL_THEMES[_activeFestivalKey] || FESTIVAL_THEMES.diwali;
-  dismissFestivalWish();
-  if (typeof ensureIosCardState === 'function') {
-    const ic = ensureIosCardState();
-    ic.tag = f.cardTag;
-    ic.title = 'Happy ' + f.name;
-    saveState();
-  }
-  state.activeTab = 'cards';
-  render();
-  showToast('Festival Card ready to customize!');
+async function checkOwnerBroadcast() {
+  try {
+    const res = await fetch('./broadcast.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !data.active || !data.id) return;
+    if (localStorage.getItem('viraasat_seen_broadcast') === data.id) return;
+    setTimeout(() => showOwnerBroadcastSplash(data, false), 650);
+  } catch (e) {}
 }
 
-function checkAutoFestivalWish() {
-  if (state && state.ui && state.ui.festivalWishes === false) return;
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  const today = `${y}-${m}-${d}`;
-  const festKey = INDIAN_FESTIVAL_DATES[today];
-  if (!festKey) return;
-  const seenKey = localStorage.getItem('viraasat_last_festival_shown');
-  if (seenKey === today + '_' + festKey) return;
-  setTimeout(() => showFestivalWish(festKey, false), 750);
-}
-
-// Boot hooks for Direct Join Link, Auto Software Update & Auto Festival Wishes
 window.addEventListener('load', () => {
   checkIncomingFamilyJoinUrl();
-  setTimeout(() => checkSoftwareUpdate(false), 1800);
-  checkAutoFestivalWish();
+  checkOwnerBroadcast();
 });
 
 </script>
@@ -19242,4 +19517,4 @@ if ('serviceWorker' in navigator) {
 </body>
 </html>
 
-<!-- v299-custom-gta6-icon -->
+<!-- v300-owner-broadcast-clearglass-qr-ai-img -->
