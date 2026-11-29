@@ -97,7 +97,7 @@
   @media (max-width: 640px) { .nav-links { display: none; } }
 
   /* Hero */
-  .hero { text-align: center; padding: 48px 0 28px; }
+  .hero { text-align: center; padding: 58px 0 28px; }
   .hero-pill {
     position: relative; overflow: hidden;
     display: inline-flex; align-items: center; gap: 8px;
@@ -286,36 +286,16 @@
     gap: 10px 14px;
   }
   .cap-item {
-    position: relative; overflow: hidden;
     display: inline-flex; align-items: center; gap: 7px;
-    padding: 8px 15px; border-radius: 9999px;
-    background: linear-gradient(135deg, rgba(255,252,245,0.92) 0%, rgba(246,232,208,0.68) 55%, rgba(255,255,255,0.86) 100%);
-    backdrop-filter: blur(18px) saturate(200%); -webkit-backdrop-filter: blur(18px) saturate(200%);
-    border: 1.2px solid rgba(224, 188, 132, 0.52);
-    box-shadow:
-      0 8px 22px rgba(180, 140, 82, 0.14),
-      0 0 16px rgba(228, 190, 130, 0.22),
-      inset 0 1.5px 0 #FFFFFF;
+    padding: 7.5px 14px; border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow: 0 6px 16px rgba(17, 15, 10, 0.05), inset 0 1px 0 #FFFFFF;
     font-size: 12.5px; font-weight: 600; color: var(--ink);
-    animation: capFloat 4.2s ease-in-out infinite alternate;
-    transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.22s ease;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .cap-item:nth-child(2) { animation-delay: -0.9s; background: linear-gradient(135deg, rgba(245,250,255,0.92) 0%, rgba(214,228,252,0.66) 55%, rgba(255,255,255,0.88) 100%); border-color: rgba(140,182,242,0.48); box-shadow: 0 8px 22px rgba(91,141,239,0.13), 0 0 16px rgba(147,197,253,0.22), inset 0 1.5px 0 #FFFFFF; }
-  .cap-item:nth-child(3) { animation-delay: -1.8s; background: linear-gradient(135deg, rgba(244,253,248,0.92) 0%, rgba(206,240,222,0.66) 55%, rgba(255,255,255,0.88) 100%); border-color: rgba(102,194,152,0.48); box-shadow: 0 8px 22px rgba(74,168,124,0.13), 0 0 16px rgba(134,217,181,0.22), inset 0 1.5px 0 #FFFFFF; }
-  .cap-item:nth-child(4) { animation-delay: -2.7s; background: linear-gradient(135deg, rgba(255,246,248,0.92) 0%, rgba(250,218,226,0.66) 55%, rgba(255,255,255,0.88) 100%); border-color: rgba(232,148,166,0.48); box-shadow: 0 8px 22px rgba(224,122,139,0.13), 0 0 16px rgba(246,194,204,0.25), inset 0 1.5px 0 #FFFFFF; }
-  .cap-item:nth-child(5) { animation-delay: -3.5s; }
-  .cap-item::after {
-    content: ""; position: absolute; top: 0; bottom: 0; width: 48%;
-    background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.85) 50%, transparent 100%);
-    transform: translateX(-180%) skewX(-18deg);
-    animation: pillShimmer 4.2s ease-in-out infinite;
-    pointer-events: none;
-  }
-  .cap-item:nth-child(even)::after { animation-delay: 1.6s; }
-  @keyframes capFloat {
-    0% { transform: translateY(0px); }
-    100% { transform: translateY(-4px); }
-  }
+  .cap-item:hover { transform: translateY(-2px); }
   .cap-item svg { color: var(--gold-deep); }
 
   /* Editorial Liquid Glass Bento Cards (video_1 layout + Ivory/Gold Liquid Glass theme) */
@@ -357,34 +337,60 @@
     pointer-events: none;
   }
 
-  /* Soft Warm Atmospheric Light-Leak Glass Surfaces */
+  /* Living Animated Gradient Glow on Bento Cards */
+  .ed-card {
+    background-size: 180% 180%;
+    animation: bentoGradFlow 9s ease-in-out infinite alternate;
+  }
+  .ed-card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 22%, rgba(255,255,255,0.42) 50%, transparent 78%);
+    transform: translateX(-140%);
+    animation: bentoCardSheen 6.5s ease-in-out infinite;
+  }
+  .ed-card:nth-child(2) { animation-delay: -2.2s; }
+  .ed-card:nth-child(2)::after { animation-delay: 1.8s; }
+  .ed-card:nth-child(3) { animation-delay: -4.4s; }
+  .ed-card:nth-child(3)::after { animation-delay: 3.4s; }
+  .ed-card:nth-child(4) { animation-delay: -6.6s; }
+  .ed-card:nth-child(4)::after { animation-delay: 5.0s; }
+
+  @keyframes bentoGradFlow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+  }
+  @keyframes bentoCardSheen {
+    0%, 62% { transform: translateX(-140%); }
+    100% { transform: translateX(160%); }
+  }
+
   .ed-card.c-gold {
-    background:
-      radial-gradient(85% 70% at 84% 16%, rgba(235, 194, 128, 0.56) 0%, transparent 62%),
-      radial-gradient(75% 65% at 14% 86%, rgba(244, 212, 174, 0.48) 0%, transparent 60%),
-      rgba(255, 255, 255, 0.66);
-    backdrop-filter: blur(26px) saturate(200%); -webkit-backdrop-filter: blur(26px) saturate(200%);
+    background-image:
+      radial-gradient(90% 75% at 86% 14%, rgba(235, 186, 108, 0.58) 0%, transparent 64%),
+      radial-gradient(80% 70% at 12% 88%, rgba(246, 208, 158, 0.46) 0%, transparent 62%),
+      linear-gradient(145deg, rgba(255,253,248,0.88) 0%, rgba(255,248,236,0.72) 100%);
+    box-shadow: 0 22px 54px rgba(176, 135, 78, 0.14), 0 0 32px rgba(235, 194, 128, 0.22), inset 0 2px 1.5px #FFFFFF;
   }
   .ed-card.c-ice {
-    background:
-      radial-gradient(85% 70% at 18% 18%, rgba(168, 206, 250, 0.52) 0%, transparent 62%),
-      radial-gradient(75% 65% at 86% 82%, rgba(214, 194, 245, 0.44) 0%, transparent 60%),
-      rgba(255, 255, 255, 0.66);
-    backdrop-filter: blur(26px) saturate(200%); -webkit-backdrop-filter: blur(26px) saturate(200%);
+    background-image:
+      radial-gradient(90% 75% at 16% 14%, rgba(154, 198, 252, 0.54) 0%, transparent 64%),
+      radial-gradient(80% 70% at 88% 86%, rgba(208, 186, 248, 0.46) 0%, transparent 62%),
+      linear-gradient(145deg, rgba(250,252,255,0.88) 0%, rgba(242,247,255,0.72) 100%);
+    box-shadow: 0 22px 54px rgba(91, 141, 239, 0.12), 0 0 32px rgba(168, 206, 250, 0.24), inset 0 2px 1.5px #FFFFFF;
   }
   .ed-card.c-rose {
-    background:
-      radial-gradient(85% 70% at 82% 20%, rgba(246, 194, 204, 0.52) 0%, transparent 62%),
-      radial-gradient(75% 65% at 16% 84%, rgba(242, 206, 162, 0.44) 0%, transparent 60%),
-      rgba(255, 255, 255, 0.66);
-    backdrop-filter: blur(26px) saturate(200%); -webkit-backdrop-filter: blur(26px) saturate(200%);
+    background-image:
+      radial-gradient(90% 75% at 84% 16%, rgba(248, 182, 198, 0.54) 0%, transparent 64%),
+      radial-gradient(80% 70% at 14% 86%, rgba(244, 204, 156, 0.46) 0%, transparent 62%),
+      linear-gradient(145deg, rgba(255,250,252,0.88) 0%, rgba(255,244,246,0.72) 100%);
+    box-shadow: 0 22px 54px rgba(224, 122, 139, 0.12), 0 0 32px rgba(246, 194, 204, 0.24), inset 0 2px 1.5px #FFFFFF;
   }
   .ed-card.c-sage {
-    background:
-      radial-gradient(85% 70% at 22% 20%, rgba(176, 224, 198, 0.48) 0%, transparent 62%),
-      radial-gradient(75% 65% at 84% 82%, rgba(235, 204, 152, 0.44) 0%, transparent 60%),
-      rgba(255, 255, 255, 0.66);
-    backdrop-filter: blur(26px) saturate(200%); -webkit-backdrop-filter: blur(26px) saturate(200%);
+    background-image:
+      radial-gradient(90% 75% at 18% 16%, rgba(158, 220, 188, 0.52) 0%, transparent 64%),
+      radial-gradient(80% 70% at 86% 84%, rgba(236, 202, 146, 0.44) 0%, transparent 62%),
+      linear-gradient(145deg, rgba(249,254,251,0.88) 0%, rgba(242,251,246,0.72) 100%);
+    box-shadow: 0 22px 54px rgba(74, 168, 124, 0.12), 0 0 32px rgba(176, 224, 198, 0.24), inset 0 2px 1.5px #FFFFFF;
   }
 
   .ed-top {
@@ -411,69 +417,53 @@
     margin: 18px 0; display: flex; flex-direction: column; gap: 9px;
   }
   .ed-glass-pill {
-    position: relative; overflow: hidden;
     display: inline-flex; align-items: center; gap: 9px;
-    padding: 10px 15px; border-radius: 18px; width: fit-content; max-width: 100%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 248, 236, 0.74) 55%, rgba(255, 255, 255, 0.88) 100%);
-    backdrop-filter: blur(22px) saturate(220%); -webkit-backdrop-filter: blur(22px) saturate(220%);
-    border: 1.25px solid rgba(255, 255, 255, 0.96);
-    box-shadow:
-      0 12px 28px rgba(17, 15, 10, 0.08),
-      0 0 20px rgba(216, 178, 118, 0.28),
-      inset 0 1.5px 0 #FFFFFF;
+    padding: 9.5px 14px; border-radius: 16px; width: fit-content; max-width: 100%;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    box-shadow: 0 8px 22px rgba(17, 15, 10, 0.06), inset 0 1px 0 #FFFFFF;
     font-size: 12px; font-weight: 600; color: var(--ink);
-    animation: pillFloatGlow 3.6s ease-in-out infinite alternate;
-  }
-  .ed-glass-pill::after {
-    content: ""; position: absolute; top: 0; bottom: 0; width: 46%;
-    background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.88) 50%, transparent 100%);
-    transform: translateX(-180%) skewX(-18deg);
-    animation: pillShimmer 3.8s ease-in-out infinite;
-    pointer-events: none;
+    animation: pillFloatClean 4s ease-in-out infinite alternate;
   }
   .ed-glass-pill.right {
     align-self: flex-end;
-    animation-delay: -1.8s;
+    animation-delay: -2s;
   }
-  .ed-glass-pill.right::after { animation-delay: 1.5s; }
-
-  /* Card-Matched Gradient Glows for Each Bento Pill */
-  .c-gold .ed-glass-pill {
-    background: linear-gradient(135deg, rgba(255,252,244,0.92) 0%, rgba(248,226,186,0.72) 55%, rgba(255,255,255,0.90) 100%);
-    border-color: rgba(232, 192, 128, 0.65);
-    box-shadow: 0 12px 28px rgba(176, 135, 78, 0.16), 0 0 22px rgba(235, 194, 128, 0.36), inset 0 1.5px 0 #FFFFFF;
+  @keyframes pillFloatClean {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-3px); }
   }
-  .c-ice .ed-glass-pill {
-    background: linear-gradient(135deg, rgba(246,250,255,0.92) 0%, rgba(212,228,255,0.72) 55%, rgba(244,238,255,0.88) 100%);
-    border-color: rgba(147, 188, 250, 0.62);
-    box-shadow: 0 12px 28px rgba(91, 141, 239, 0.15), 0 0 22px rgba(168, 206, 250, 0.40), inset 0 1.5px 0 #FFFFFF;
-  }
-  .c-rose .ed-glass-pill {
-    background: linear-gradient(135deg, rgba(255,247,249,0.92) 0%, rgba(252,218,226,0.74) 55%, rgba(255,244,232,0.88) 100%);
-    border-color: rgba(236, 158, 174, 0.62);
-    box-shadow: 0 12px 28px rgba(224, 122, 139, 0.15), 0 0 22px rgba(246, 194, 204, 0.42), inset 0 1.5px 0 #FFFFFF;
-  }
-  .c-sage .ed-glass-pill {
-    background: linear-gradient(135deg, rgba(245,253,249,0.92) 0%, rgba(206,242,224,0.72) 55%, rgba(252,246,232,0.88) 100%);
-    border-color: rgba(118, 204, 164, 0.62);
-    box-shadow: 0 12px 28px rgba(74, 168, 124, 0.15), 0 0 22px rgba(176, 224, 198, 0.42), inset 0 1.5px 0 #FFFFFF;
-  }
-
-  @keyframes pillFloatGlow {
-    0% { transform: translateY(0px) scale(1); }
-    100% { transform: translateY(-5px) scale(1.015); }
-  }
-  @keyframes pillShimmer {
-    0%, 52% { transform: translateX(-180%) skewX(-18deg); }
-    100% { transform: translateX(320%) skewX(-18deg); }
-  }
-  @keyframes dotPulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(176, 135, 78, 0.55); }
-    50% { transform: scale(1.22); box-shadow: 0 0 0 5px rgba(176, 135, 78, 0); }
+  @keyframes dotGlowSpin {
+    0% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+    50% { transform: scale(1.28) rotate(180deg); filter: brightness(1.18); }
+    100% { transform: scale(1) rotate(360deg); filter: brightness(1); }
   }
   .ed-pill-dot {
-    width: 7.5px; height: 7.5px; border-radius: 9999px; background: var(--gold); flex-shrink: 0;
-    animation: dotPulse 2.2s ease-in-out infinite;
+    width: 9px; height: 9px; border-radius: 9999px; flex-shrink: 0;
+    background: linear-gradient(135deg, #F5C26B 0%, #D98A36 50%, #9E5E1C 100%);
+    box-shadow: 0 0 10px rgba(217, 138, 54, 0.65), inset 0 1px 1px rgba(255,255,255,0.7);
+    animation: dotGlowSpin 3s ease-in-out infinite;
+  }
+  .dot-blue {
+    background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 50%, #6366F1 100%) !important;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.62), inset 0 1px 1px rgba(255,255,255,0.7) !important;
+  }
+  .dot-violet {
+    background: linear-gradient(135deg, #C084FC 0%, #8B5CF6 50%, #6366F1 100%) !important;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.62), inset 0 1px 1px rgba(255,255,255,0.7) !important;
+  }
+  .dot-rose {
+    background: linear-gradient(135deg, #FB7185 0%, #E11D48 50%, #F43F5E 100%) !important;
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.58), inset 0 1px 1px rgba(255,255,255,0.7) !important;
+  }
+  .dot-amber {
+    background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 50%, #D97706 100%) !important;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.62), inset 0 1px 1px rgba(255,255,255,0.7) !important;
+  }
+  .dot-emerald {
+    background: linear-gradient(135deg, #34D399 0%, #10B981 50%, #059669 100%) !important;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.60), inset 0 1px 1px rgba(255,255,255,0.7) !important;
   }
 
   .ed-bottom {
@@ -575,10 +565,6 @@
 <main class="wrap">
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-pill">
-      <span class="pill-dot"></span>
-      <span>Viraasat v2.8 &bull; Liquid Glass Edition</span>
-    </div>
     <h1>Your Family’s Living <em>Heirloom.</em></h1>
     <p class="hero-sub">
       Private family tree, 3D animated e-invites, voice story vault, live MCX bullion rates, and Viraasat AI — crafted in pure Apple Liquid Glass.
@@ -677,7 +663,7 @@
             <span>“Design a royal wedding card for 2 Dec”</span>
           </div>
           <div class="ed-glass-pill right">
-            <span class="ed-pill-dot" style="background:#5B8DEF;"></span>
+            <span class="ed-pill-dot dot-blue"></span>
             <span>Done — 3D invite ready to export</span>
           </div>
         </div>
@@ -706,11 +692,11 @@
         </div>
         <div class="ed-mid">
           <div class="ed-glass-pill">
-            <span class="ed-pill-dot" style="background:#5B8DEF;"></span>
+            <span class="ed-pill-dot dot-blue"></span>
             <span>10s Story-Ready 3D Flip Video</span>
           </div>
           <div class="ed-glass-pill right">
-            <span class="ed-pill-dot" style="background:#9B7CEB;"></span>
+            <span class="ed-pill-dot dot-violet"></span>
             <span>Crisp HD PNG &bull; Zero Flicker</span>
           </div>
         </div>
@@ -739,11 +725,11 @@
         </div>
         <div class="ed-mid">
           <div class="ed-glass-pill">
-            <span class="ed-pill-dot" style="background:#E07A8B;"></span>
+            <span class="ed-pill-dot dot-rose"></span>
             <span>Dadi’s childhood story &bull; 02:14</span>
           </div>
           <div class="ed-glass-pill right">
-            <span class="ed-pill-dot" style="background:#C89B54;"></span>
+            <span class="ed-pill-dot dot-amber"></span>
             <span>Time Capsule unlocks Jan 2027</span>
           </div>
         </div>
@@ -772,11 +758,11 @@
         </div>
         <div class="ed-mid">
           <div class="ed-glass-pill">
-            <span class="ed-pill-dot" style="background:#4AA87C;"></span>
+            <span class="ed-pill-dot dot-emerald"></span>
             <span>Interactive Multi-Gen Family Tree</span>
           </div>
           <div class="ed-glass-pill right">
-            <span class="ed-pill-dot" style="background:#B0874E;"></span>
+            <span class="ed-pill-dot dot-amber"></span>
             <span>24K Gold &amp; Silver Target Alerts</span>
           </div>
         </div>
@@ -912,5 +898,5 @@ function startApkDownload() {
 }
 </script>
 </body>
-<!-- v2.8-bento-glow-animated -->
+<!-- v2.8-gradient-dots-clean-hero -->
 </html>
