@@ -3841,85 +3841,115 @@ img, svg, video, canvas { display: block; max-width: 100%; }
   }
   .v-fest-btn:active { transform: scale(0.96); }
 
-  /* Real Apple Clear Glass UI Shareable QR Pass */
+  /* 100% Accurate Apple Clear Glass UI Card (Matches Reference) */
   .cg-outer-bezel {
-    padding: 10px;
-    border-radius: 38px;
-    background: linear-gradient(155deg, rgba(255,255,255,0.62) 0%, rgba(236,238,246,0.44) 100%);
-    backdrop-filter: blur(28px) saturate(190%);
-    -webkit-backdrop-filter: blur(28px) saturate(190%);
-    border: 1.4px solid rgba(255,255,255,0.88);
-    box-shadow: 0 22px 54px rgba(15, 18, 32, 0.14), inset 0 1.5px 0 rgba(255,255,255,0.96);
+    width: 100%;
+    max-width: 344px;
+    margin: 0 auto;
+    padding: 12px;
+    border-radius: 44px;
+    background: rgba(232, 233, 238, 0.86);
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 24px 56px rgba(15, 18, 32, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
   }
   .dark .cg-outer-bezel {
-    background: linear-gradient(155deg, rgba(255,255,255,0.14) 0%, rgba(20,22,34,0.52) 100%);
-    border: 1.2px solid rgba(255,255,255,0.26);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56), inset 0 1.5px 0 rgba(255,255,255,0.30);
+    background: rgba(255, 255, 255, 0.10);
+    border: 1.2px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56);
   }
   .cg-card-shell {
     position: relative;
-    border-radius: 30px;
-    padding: 14px;
-    background: rgba(252, 252, 254, 0.94);
-    border: 1px solid rgba(255,255,255,0.95);
-    box-shadow: 0 6px 20px rgba(15, 18, 32, 0.05);
-    color: #14151A;
+    border-radius: 34px;
+    padding: 16px;
+    background: #F7F7F9;
+    color: #111216;
   }
   .dark .cg-card-shell {
-    background: rgba(24, 26, 36, 0.86);
-    border: 1px solid rgba(255,255,255,0.16);
+    background: #171923;
     color: #FFFFFF;
   }
   .cg-circle-icon {
-    width: 42px; height: 42px; border-radius: 9999px;
+    width: 48px; height: 48px; border-radius: 9999px;
     display: flex; align-items: center; justify-content: center;
     background: #FFFFFF;
-    border: 1px solid rgba(17,18,22,0.06);
-    box-shadow: 0 4px 14px rgba(16,18,28,0.06);
-    color: #14151A; flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(16, 18, 28, 0.05);
+    color: #111216; flex-shrink: 0;
   }
   .dark .cg-circle-icon {
-    background: rgba(255,255,255,0.12);
-    border-color: rgba(255,255,255,0.20);
+    background: rgba(255, 255, 255, 0.12);
     color: #FFFFFF;
   }
   .cg-pill {
     display: inline-flex; align-items: center;
-    padding: 3px 10px; border-radius: 9999px;
-    font-size: 10.5px; font-weight: 600;
-    background: rgba(17,18,22,0.06);
-    color: #363842;
+    padding: 4px 11px; border-radius: 9999px;
+    font-size: 11px; font-weight: 500;
+    background: #EAEBEF;
+    color: #262830;
   }
   .dark .cg-pill {
-    background: rgba(255,255,255,0.14);
-    color: rgba(255,255,255,0.88);
+    background: rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.90);
   }
   .cg-hero-box {
     position: relative;
-    border-radius: 24px;
+    width: 100%;
+    border-radius: 26px;
     overflow: hidden;
-    background: linear-gradient(145deg, #F0ECFA 0%, #DFD6F6 100%);
-    aspect-ratio: 4 / 4.55;
+    background: linear-gradient(155deg, #F3EEFC 0%, #E1D5F8 100%);
+    aspect-ratio: 4 / 4.25;
+  }
+  .cg-side-stack {
+    position: absolute;
+    top: 14px;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    z-index: 4;
   }
   .cg-side-bubble {
-    width: 48px; height: 48px; border-radius: 9999px;
-    background: rgba(255,255,255,0.68);
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    border: 1.6px solid rgba(255,255,255,0.92);
-    box-shadow: 0 10px 24px rgba(15,18,32,0.14), inset 0 1px 0 rgba(255,255,255,0.9);
+    width: 54px; height: 54px; border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.56);
+    backdrop-filter: blur(16px) saturate(170%);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    border: 1.8px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 8px 22px rgba(15, 18, 32, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
     display: flex; align-items: center; justify-content: center;
-    overflow: hidden; color: #14151A; font-weight: 700; font-size: 12px;
+    overflow: hidden; color: #111216; font-weight: 700; font-size: 13px;
   }
   .cg-bottom-glass {
-    position: absolute; left: 10px; right: 10px; bottom: 10px;
-    border-radius: 24px; padding: 10px 12px;
-    background: rgba(255, 255, 255, 0.34);
-    backdrop-filter: blur(26px) saturate(210%);
-    -webkit-backdrop-filter: blur(26px) saturate(210%);
-    border: 1.4px solid rgba(255, 255, 255, 0.76);
-    box-shadow: 0 12px 28px rgba(16, 14, 28, 0.16), inset 0 1.5px 0 rgba(255, 255, 255, 0.86);
+    position: absolute;
+    left: 10px; right: 10px; bottom: 10px;
+    border-radius: 9999px;
+    padding: 8px 16px 8px 10px;
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(22px) saturate(190%);
+    -webkit-backdrop-filter: blur(22px) saturate(190%);
+    border: 1.3px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 10px 26px rgba(16, 14, 28, 0.14), inset 0 1.2px 0 rgba(255, 255, 255, 0.85);
     color: #FFFFFF;
+    z-index: 5;
+  }
+  .cg-qr-mini-box {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 9999px;
+    background: #FFFFFF;
+    padding: 7px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(16, 14, 28, 0.14);
+    overflow: hidden;
+  }
+  .cg-qr-center-mark {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 13px; height: 13px;
+    border-radius: 9999px;
+    background: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
   }
 </style>
 </head>
@@ -18956,12 +18986,41 @@ function _getQrImageUrl(dataStr, size=320) {
   return 'https://api.qrserver.com/v1/create-qr-code/?size=' + size + 'x' + size + '&ecc=H&margin=4&color=14151A&bgcolor=FFFFFF&data=' + encodeURIComponent(dataStr);
 }
 
+function _viraasatVMarkSvg(size=22, color='#14151A') {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="12" cy="5.6" r="1.95" fill="${color}"/>
+    <path d="M5.4 7.6L12 19.6L18.6 7.6H15.2L12 13.7L8.8 7.6H5.4Z" fill="${color}"/>
+  </svg>`;
+}
+
+function _drawViraasatVMarkCanvas(ctx, cx, cy, size, color='#14151A') {
+  ctx.save();
+  ctx.translate(cx - size / 2, cy - size / 2);
+  const s = size / 24;
+  ctx.scale(s, s);
+  ctx.fillStyle = color;
+  // Center dot above V
+  ctx.beginPath();
+  ctx.arc(12, 5.6, 1.95, 0, Math.PI * 2);
+  ctx.fill();
+  // Bold minimal V chevron
+  ctx.beginPath();
+  ctx.moveTo(5.4, 7.6);
+  ctx.lineTo(12, 19.6);
+  ctx.lineTo(18.6, 7.6);
+  ctx.lineTo(15.2, 7.6);
+  ctx.lineTo(12, 13.7);
+  ctx.lineTo(8.8, 7.6);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
 function openClearGlassInviteCardModal() {
   playSoftClick();
   const c = _getOrInitQrCardState();
   const joinUrl = _buildDirectQrJoinUrl(c);
   const qrSrc = _getQrImageUrl(joinUrl, 280);
-  const emblemSrc = APP_ICON_ASSETS.day_gold;
   const todayStr = new Date().toLocaleDateString('en-IN', { day:'numeric', month:'long' });
   const otherMembers = state.members.filter(m => m.id !== c.memberId).slice(0, 2);
   const extraCount = Math.max(1, state.members.length);
@@ -18978,34 +19037,34 @@ function openClearGlassInviteCardModal() {
         </button>
       </div>
 
-      <!-- LIVE APPLE CLEAR GLASS UI CARD PREVIEW -->
-      <div class="cg-outer-bezel mx-auto max-w-[336px]">
+      <!-- 100% ACCURATE APPLE CLEAR GLASS CARD PREVIEW -->
+      <div class="cg-outer-bezel">
         <div class="cg-card-shell">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="cg-circle-icon p-1.5 overflow-hidden">
-                <img src="${emblemSrc}" alt="Viraasat" class="w-full h-full object-contain" />
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="cg-circle-icon">
+                ${_viraasatVMarkSvg(24, 'currentColor')}
               </div>
               <div class="min-w-0">
-                <div class="font-display font-bold text-[15px] leading-tight truncate">${escapeHtml(c.name)}</div>
-                <div class="flex items-center gap-1.5 mt-1">
+                <div class="font-display font-semibold text-[16.5px] leading-tight truncate">${escapeHtml(c.name)}</div>
+                <div class="flex items-center gap-1.5 mt-1.5">
                   <span class="cg-pill">${escapeHtml(c.code)}</span>
                   <span class="cg-pill">${escapeHtml(todayStr)}</span>
                 </div>
               </div>
             </div>
             <button onclick="exportClearGlassQrCard(false)" title="Save HD PNG" class="cg-circle-icon active:scale-90 transition">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             </button>
           </div>
 
           <div class="cg-hero-box">
             ${c.photo
               ? `<img src="${escapeHtml(c.photo)}" alt="Profile" class="w-full h-full object-cover" crossorigin="anonymous" />`
-              : `<div class="w-full h-full flex items-center justify-center font-display font-extrabold text-6xl text-[#5F5480]" style="background:linear-gradient(145deg,#EFEAFE 0%,#D8CEF5 55%,#F7E2EE 100%);">${escapeHtml((c.name||'V').slice(0,2).toUpperCase())}</div>`
+              : `<div class="w-full h-full flex items-center justify-center font-display font-extrabold text-6xl text-[#5F5480]" style="background:linear-gradient(155deg,#F3EEFC 0%,#DDD2F8 60%,#F5E2F0 100%);">${escapeHtml((c.name||'V').slice(0,2).toUpperCase())}</div>`
             }
             <!-- Right-side Floating Clear Glass Family Bubbles -->
-            <div class="absolute top-3 right-3 flex flex-col gap-2">
+            <div class="cg-side-stack">
               ${otherMembers.map(om => `
                 <div class="cg-side-bubble">
                   ${om.photo ? `<img src="${escapeHtml(om.photo)}" class="w-full h-full object-cover"/>` : `<span>${escapeHtml((om.initials||om.name.slice(0,2)).toUpperCase())}</span>`}
@@ -19014,22 +19073,18 @@ function openClearGlassInviteCardModal() {
               <div class="cg-side-bubble">+${extraCount}</div>
             </div>
 
-            <!-- Bottom Frosted Clear Glass Capsule with Innovative Viraasat QR -->
+            <!-- Full-Pill Frosted Clear Glass Bottom Capsule with Official QR -->
             <div class="cg-bottom-glass">
-              <div class="flex items-center gap-3">
-                <div class="relative w-[64px] h-[64px] rounded-[18px] bg-white/95 p-1.5 shrink-0 shadow-md overflow-hidden">
-                  <img src="${qrSrc}" alt="Official Viraasat QR" class="w-full h-full object-contain" crossorigin="anonymous" />
-                  <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div class="w-4 h-4 rounded-full bg-white p-0.5 shadow-sm flex items-center justify-center">
-                      <img src="${emblemSrc}" class="w-full h-full object-contain" />
-                    </div>
+              <div class="flex items-center gap-2.5">
+                <div class="cg-qr-mini-box">
+                  <img src="${qrSrc}" alt="Official Viraasat QR" style="width:100%;height:100%;object-fit:contain;display:block;" crossorigin="anonymous" />
+                  <div class="cg-qr-center-mark">
+                    ${_viraasatVMarkSvg(10, '#111216')}
                   </div>
                 </div>
                 <div class="min-w-0 flex-1 text-left">
-                  <div class="text-[9px] uppercase tracking-[0.16em] text-white/90 font-bold">Viraasat Official Pass</div>
-                  <div class="font-display font-bold text-[15px] leading-tight truncate mt-0.5 drop-shadow">${escapeHtml(c.name)}</div>
-                  <div class="text-[11px] text-white/90 truncate mt-0.5">${escapeHtml(c.relation)} &middot; <span class="font-mono font-bold">${escapeHtml(c.code)}</span></div>
-                  <div class="text-[9.5px] text-white/80 mt-0.5">Scan QR to connect directly</div>
+                  <div class="font-display font-bold text-[14px] leading-tight truncate">${escapeHtml(c.name)}</div>
+                  <div class="text-[10.5px] text-white/90 leading-snug line-clamp-2 mt-0.5">${escapeHtml(c.relation)} &middot; Code ${escapeHtml(c.code)} &middot; Scan QR to connect directly</div>
                 </div>
               </div>
             </div>
@@ -19090,7 +19145,6 @@ async function exportClearGlassQrCard(shareWhatsapp=false) {
   const c = _getOrInitQrCardState();
   const joinUrl = _buildDirectQrJoinUrl(c);
   const qrSrc = _getQrImageUrl(joinUrl, 400);
-  const emblemSrc = APP_ICON_ASSETS.day_gold;
   const todayStr = new Date().toLocaleDateString('en-IN', { day:'numeric', month:'long' });
   const otherMembers = state.members.filter(m => m.id !== c.memberId).slice(0, 2);
   const extraCount = Math.max(1, state.members.length);
@@ -19106,16 +19160,15 @@ async function exportClearGlassQrCard(shareWhatsapp=false) {
     img.src = src;
   });
 
-  const [photoImg, qrImg, emblemImg, om1Img, om2Img] = await Promise.all([
+  const [photoImg, qrImg, om1Img, om2Img] = await Promise.all([
     loadImg(c.photo),
     loadImg(qrSrc),
-    loadImg(emblemSrc),
     loadImg(otherMembers[0]?.photo || ''),
     loadImg(otherMembers[1]?.photo || '')
   ]);
 
-  // 2x Ultra-Crisp Retina Canvas (1200 x 1480)
-  const W = 1200, H = 1480;
+  // 2x Ultra-Crisp Retina Canvas (1200 x 1460) — Exact Reference Proportions
+  const W = 1200, H = 1460;
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
@@ -19123,100 +19176,91 @@ async function exportClearGlassQrCard(shareWhatsapp=false) {
   ctx.imageSmoothingQuality = 'high';
 
   const rrect = (x, y, w, h, r) => {
+    const rad = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
     ctx.closePath();
   };
 
   // 1. Clean Apple Studio Backdrop
-  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-  bgGrad.addColorStop(0, '#F4F5F9');
-  bgGrad.addColorStop(1, '#E8EAF2');
-  ctx.fillStyle = bgGrad;
+  ctx.fillStyle = '#F2F3F5';
   ctx.fillRect(0, 0, W, H);
 
-  // 2. Outer Translucent Frosted Apple Clear Glass Bezel
+  // 2. Outer Frosted Translucent Bezel (Exact thick rounded frame)
   ctx.save();
-  ctx.shadowColor = 'rgba(18, 22, 42, 0.14)';
-  ctx.shadowBlur = 64;
-  ctx.shadowOffsetY = 26;
-  rrect(48, 48, W - 96, H - 96, 102);
-  ctx.fillStyle = 'rgba(232, 234, 244, 0.72)';
+  ctx.shadowColor = 'rgba(18, 22, 42, 0.10)';
+  ctx.shadowBlur = 60;
+  ctx.shadowOffsetY = 24;
+  rrect(44, 44, W - 88, H - 88, 128);
+  ctx.fillStyle = '#E6E7EC';
   ctx.fill();
   ctx.restore();
-  rrect(48, 48, W - 96, H - 96, 102);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
-  ctx.lineWidth = 4;
+  rrect(44, 44, W - 88, H - 88, 128);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.lineWidth = 3;
   ctx.stroke();
 
-  // 3. Inner Crisp Studio Card Shell
-  const cx = 82, cy = 82, cw = W - 164, ch = H - 164;
-  ctx.save();
-  ctx.shadowColor = 'rgba(18, 22, 42, 0.06)';
-  ctx.shadowBlur = 24;
-  ctx.shadowOffsetY = 8;
-  rrect(cx, cy, cw, ch, 78);
-  ctx.fillStyle = 'rgba(253, 253, 255, 0.96)';
+  // 3. Inner Crisp Off-White Card
+  const cx = 86, cy = 86, cw = W - 172, ch = H - 172;
+  rrect(cx, cy, cw, ch, 96);
+  ctx.fillStyle = '#F7F7F9';
   ctx.fill();
-  ctx.restore();
 
-  // 4. Header Row: Top-Left Viraasat Marriage Card Emblem Circle
+  // 4. Header Row: Left White Circle with Viraasat V-Mark
   ctx.save();
-  ctx.shadowColor = 'rgba(18, 22, 42, 0.07)';
+  ctx.shadowColor = 'rgba(18, 22, 42, 0.05)';
   ctx.shadowBlur = 18;
   ctx.shadowOffsetY = 6;
-  ctx.beginPath(); ctx.arc(178, 186, 56, 0, Math.PI * 2);
+  ctx.beginPath(); ctx.arc(198, 204, 66, 0, Math.PI * 2);
   ctx.fillStyle = '#FFFFFF'; ctx.fill();
   ctx.restore();
-  ctx.beginPath(); ctx.arc(178, 186, 56, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(17, 18, 22, 0.06)'; ctx.lineWidth = 2; ctx.stroke();
-  if (emblemImg) ctx.drawImage(emblemImg, 136, 144, 84, 84);
+  _drawViraasatVMarkCanvas(ctx, 198, 204, 66, '#111216');
 
-  // Header Name & Crisp Pills
-  ctx.fillStyle = '#14151A';
-  ctx.font = '700 44px Outfit, -apple-system, sans-serif';
-  ctx.fillText(c.name.slice(0, 22), 262, 174);
+  // Header Name & Soft Grey Pills
+  ctx.fillStyle = '#111216';
+  ctx.font = '600 48px Outfit, -apple-system, sans-serif';
+  ctx.fillText(c.name.slice(0, 20), 296, 188);
 
   const drawPill = (text, x, y) => {
-    ctx.font = '600 26px Outfit, -apple-system, sans-serif';
+    ctx.font = '500 28px Outfit, -apple-system, sans-serif';
     const tw = ctx.measureText(text).width;
-    rrect(x, y, tw + 42, 48, 24);
-    ctx.fillStyle = 'rgba(17, 18, 22, 0.06)';
+    rrect(x, y, tw + 46, 54, 27);
+    ctx.fillStyle = '#EAEBEF';
     ctx.fill();
-    ctx.fillStyle = '#363842';
-    ctx.fillText(text, x + 21, y + 33);
-    return tw + 56;
+    ctx.fillStyle = '#262830';
+    ctx.fillText(text, x + 23, y + 37);
+    return tw + 60;
   };
-  const pw1 = drawPill(c.code, 262, 194);
-  drawPill(todayStr, 262 + pw1, 194);
+  const pw1 = drawPill(c.code, 296, 210);
+  drawPill(todayStr, 296 + pw1, 210);
 
-  // Top-Right Crisp Vector Diagonal Arrow (ZERO EMOJI!)
+  // Top-Right White Circle with Crisp Vector Diagonal Arrow
   ctx.save();
-  ctx.shadowColor = 'rgba(18, 22, 42, 0.07)';
+  ctx.shadowColor = 'rgba(18, 22, 42, 0.05)';
   ctx.shadowBlur = 18;
   ctx.shadowOffsetY = 6;
-  ctx.beginPath(); ctx.arc(W - 178, 186, 56, 0, Math.PI * 2);
+  ctx.beginPath(); ctx.arc(W - 198, 204, 66, 0, Math.PI * 2);
   ctx.fillStyle = '#FFFFFF'; ctx.fill();
   ctx.restore();
-  ctx.strokeStyle = '#14151A';
-  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#111216';
+  ctx.lineWidth = 6;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  const ax = W - 178, ay = 186;
+  const ax = W - 198, ay = 204;
   ctx.beginPath();
-  ctx.moveTo(ax - 13, ay + 13);
-  ctx.lineTo(ax + 13, ay - 13);
-  ctx.moveTo(ax - 8, ay - 13);
-  ctx.lineTo(ax + 13, ay - 13);
-  ctx.lineTo(ax + 13, ay + 8);
+  ctx.moveTo(ax - 15, ay + 15);
+  ctx.lineTo(ax + 15, ay - 15);
+  ctx.moveTo(ax - 9, ay - 15);
+  ctx.lineTo(ax + 15, ay - 15);
+  ctx.lineTo(ax + 15, ay + 9);
   ctx.stroke();
 
-  // 5. Main Hero Image Box
-  const hx = 120, hy = 290, hw = W - 240, hh = 1070;
+  // 5. Main Hero Image Container
+  const hx = 132, hy = 316, hw = W - 264, hh = 1012;
   const drawHeroPhoto = (targetCtx) => {
     if (photoImg) {
       const scale = Math.max(hw / photoImg.width, hh / photoImg.height);
@@ -19224,33 +19268,33 @@ async function exportClearGlassQrCard(shareWhatsapp=false) {
       targetCtx.drawImage(photoImg, hx + (hw - dw) / 2, hy + (hh - dh) / 2, dw, dh);
     } else {
       const pGrad = targetCtx.createLinearGradient(hx, hy, hx + hw, hy + hh);
-      pGrad.addColorStop(0, '#F0EBFF'); pGrad.addColorStop(0.52, '#DCD2F8'); pGrad.addColorStop(1, '#F7E1EE');
+      pGrad.addColorStop(0, '#F3EEFC'); pGrad.addColorStop(0.55, '#DFD4F8'); pGrad.addColorStop(1, '#F6E2EF');
       targetCtx.fillStyle = pGrad; targetCtx.fillRect(hx, hy, hw, hh);
       targetCtx.fillStyle = '#5D5182'; targetCtx.font = '800 220px Outfit, sans-serif'; targetCtx.textAlign = 'center';
-      targetCtx.fillText((c.name || 'V').slice(0, 2).toUpperCase(), hx + hw / 2, hy + hh * 0.46);
+      targetCtx.fillText((c.name || 'V').slice(0, 2).toUpperCase(), hx + hw / 2, hy + hh * 0.45);
       targetCtx.textAlign = 'left';
     }
   };
 
   ctx.save();
-  rrect(hx, hy, hw, hh, 62);
+  rrect(hx, hy, hw, hh, 74);
   ctx.clip();
   drawHeroPhoto(ctx);
 
-  // Right-Side Floating Clear Glass Bubbles (matching Apple Clear Glass reference)
+  // Right-Side Floating Clear Glass Bubbles (Exact 3-bubble stack)
   const bubbleData = [
     { img: om1Img, txt: (otherMembers[0]?.initials || 'FM').toUpperCase() },
     { img: om2Img, txt: (otherMembers[1]?.initials || 'VR').toUpperCase() },
     { img: null, txt: '+' + extraCount }
   ];
   bubbleData.forEach((b, idx) => {
-    const bx = hx + hw - 84, by = hy + 92 + idx * 144, br = 56;
+    const bx = hx + hw - 102, by = hy + 130 + idx * 172, br = 70;
     ctx.save();
-    ctx.shadowColor = 'rgba(18, 22, 42, 0.16)';
+    ctx.shadowColor = 'rgba(18, 22, 42, 0.14)';
     ctx.shadowBlur = 24;
     ctx.shadowOffsetY = 8;
     ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
     ctx.fill();
     ctx.restore();
     ctx.save();
@@ -19259,78 +19303,76 @@ async function exportClearGlassQrCard(shareWhatsapp=false) {
       const s = Math.max((br * 2) / b.img.width, (br * 2) / b.img.height);
       ctx.drawImage(b.img, bx - (b.img.width * s) / 2, by - (b.img.height * s) / 2, b.img.width * s, b.img.height * s);
     } else {
-      ctx.fillStyle = '#14151A';
-      ctx.font = '700 30px Outfit, sans-serif';
+      ctx.fillStyle = '#111216';
+      ctx.font = '700 38px Outfit, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(b.txt, bx, by + 11);
+      ctx.fillText(b.txt, bx, by + 13);
       ctx.textAlign = 'left';
     }
     ctx.restore();
     ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 4.5;
     ctx.stroke();
   });
 
-  // 6. REAL FROSTED APPLE CLEAR GLASS BOTTOM CAPSULE (True Gaussian Blur behind Pill!)
-  const gx = hx + 32, gy = hy + hh - 266, gw = hw - 64, gh = 234;
+  // 6. FULL-PILL FROSTED CLEAR GLASS BOTTOM CAPSULE (100% Stadium Pill Shape!)
+  const gx = hx + 32, gy = hy + hh - 216, gw = hw - 64, gh = 184;
   ctx.save();
-  rrect(gx, gy, gw, gh, 54);
+  rrect(gx, gy, gw, gh, gh / 2);
   ctx.clip();
-  ctx.filter = 'blur(26px) saturate(165%) brightness(1.06)';
+  ctx.filter = 'blur(26px) saturate(170%) brightness(1.06)';
   drawHeroPhoto(ctx);
   ctx.filter = 'none';
   const glassTint = ctx.createLinearGradient(gx, gy, gx, gy + gh);
-  glassTint.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
-  glassTint.addColorStop(1, 'rgba(130, 118, 165, 0.34)');
+  glassTint.addColorStop(0, 'rgba(255, 255, 255, 0.36)');
+  glassTint.addColorStop(1, 'rgba(130, 118, 168, 0.28)');
   ctx.fillStyle = glassTint;
   ctx.fillRect(gx, gy, gw, gh);
   ctx.restore();
 
-  // Specular Rim on Bottom Clear Glass Capsule
-  rrect(gx, gy, gw, gh, 54);
+  rrect(gx, gy, gw, gh, gh / 2);
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.84)';
   ctx.lineWidth = 3.5;
   ctx.stroke();
 
-  // Innovative Rounded Viraasat Official QR with Center Emblem
-  const qx = gx + 26, qy = gy + 26, qs = 182;
+  // Circular White QR Badge inside the Pill Left
+  const qx = gx + 24, qy = gy + 24, qs = 136;
   ctx.save();
-  ctx.shadowColor = 'rgba(16, 14, 28, 0.18)';
-  ctx.shadowBlur = 18;
-  ctx.shadowOffsetY = 6;
-  rrect(qx, qy, qs, qs, 34);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.97)';
+  ctx.shadowColor = 'rgba(16, 14, 28, 0.14)';
+  ctx.shadowBlur = 16;
+  ctx.shadowOffsetY = 5;
+  ctx.beginPath(); ctx.arc(qx + qs / 2, qy + qs / 2, qs / 2, 0, Math.PI * 2);
+  ctx.fillStyle = '#FFFFFF';
   ctx.fill();
   ctx.restore();
-  if (qrImg) ctx.drawImage(qrImg, qx + 12, qy + 12, qs - 24, qs - 24);
-  if (emblemImg) {
-    ctx.beginPath(); ctx.arc(qx + qs / 2, qy + qs / 2, 22, 0, Math.PI * 2);
-    ctx.fillStyle = '#FFFFFF'; ctx.fill();
-    ctx.drawImage(emblemImg, qx + qs / 2 - 16, qy + qs / 2 - 16, 32, 32);
+  if (qrImg) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(qx + qs / 2, qy + qs / 2, qs / 2 - 12, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(qrImg, qx + 18, qy + 18, qs - 36, qs - 36);
+    ctx.restore();
   }
+  ctx.beginPath(); ctx.arc(qx + qs / 2, qy + qs / 2, 16, 0, Math.PI * 2);
+  ctx.fillStyle = '#FFFFFF'; ctx.fill();
+  _drawViraasatVMarkCanvas(ctx, qx + qs / 2, qy + qs / 2, 20, '#111216');
 
-  // Crisp Typography inside Clear Glass Capsule
-  const tx = qx + qs + 30;
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-  ctx.font = '700 22px Outfit, sans-serif';
-  ctx.fillText('VIRAASAT OFFICIAL PASS', tx, gy + 66);
-
+  // Crisp White Typography inside the Pill
+  const tx = qx + qs + 28;
   ctx.save();
-  ctx.shadowColor = 'rgba(0,0,0,0.22)';
-  ctx.shadowBlur = 10;
+  ctx.shadowColor = 'rgba(0,0,0,0.18)';
+  ctx.shadowBlur = 8;
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '800 44px Outfit, sans-serif';
-  ctx.fillText(c.name.slice(0, 18), tx, gy + 120);
+  ctx.font = '700 42px Outfit, sans-serif';
+  ctx.fillText(c.name.slice(0, 20), tx, gy + 78);
   ctx.restore();
 
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-  ctx.font = '600 28px Outfit, sans-serif';
-  ctx.fillText(c.relation + '  \u00B7  ' + c.code, tx, gy + 162);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.font = '500 26px Outfit, sans-serif';
+  ctx.fillText(c.relation + '  \u00B7  Code ' + c.code, tx, gy + 118);
 
   ctx.fillStyle = 'rgba(255, 255, 255, 0.84)';
-  ctx.font = '500 23px Outfit, sans-serif';
-  ctx.fillText('Scan QR to connect directly in Viraasat', tx, gy + 200);
+  ctx.font = '400 23px Outfit, sans-serif';
+  ctx.fillText('Scan Official Viraasat QR to connect directly', tx, gy + 152);
   ctx.restore();
 
   canvas.toBlob(async (blob) => {
@@ -19559,4 +19601,4 @@ if ('serviceWorker' in navigator) {
 </body>
 </html>
 
-<!-- v301-real-apple-clearglass-no-emoji-no-pollinations -->
+<!-- v303-100pct-reference-accurate-clearglass-card -->
