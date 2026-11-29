@@ -2,7 +2,7 @@
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
-        "package_name": "io.github.pwa_builder.twa",
-        "sha256_cert_fingerprints": ["2B:9C:55:E2:B2:4F:24:5B:AE:6A:A4:5A:DE:D6:6F:F3:7F:36:E3:51:22:44:43:9F:6F:96:41:E4:24:2B:F3:B9"]
+        "package_name": "app.vercel.samviraasat_603754241297development.twa",
+        "sha256_cert_fingerprints": ["4E:E3:81:5F:F2:25:14:B5:C7:47:0C:1A:1A:78:75:DB:D1:B7:64:5E:D1:0A:F1:C1:B1:AA:01:B7:03:C0:7F:14"]
       }
     }]
