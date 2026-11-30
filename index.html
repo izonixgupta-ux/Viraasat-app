@@ -16403,6 +16403,28 @@ function handleMemberPhotoUpload(e, memberId) {
   r.readAsDataURL(file);
 }
 
+function _loadImageIntoCropper(img, dataUrl) {
+  const onReady = () => {
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    _cropState.natW = img.naturalWidth;
+    _cropState.natH = img.naturalHeight;
+    _cropState.baseScale = Math.max(_cropState.stageW / _cropState.natW, _cropState.stageH / _cropState.natH);
+    _updateAvatarCropTransform();
+  };
+  img.onload = onReady;
+  img.onerror = () => showToast('Could not load photo for cropping');
+  if (!dataUrl.startsWith('data:')) {
+    img.crossOrigin = 'anonymous';
+  } else {
+    img.removeAttribute('crossorigin');
+  }
+  img.src = '';
+  img.src = dataUrl;
+  if (img.complete && img.naturalWidth > 0) {
+    onReady();
+  }
+}
+
 function openAvatarCropper(dataUrl, memberId) {
   const ov = document.getElementById('avatar-crop-overlay');
   const stage = document.getElementById('avatar-crop-stage');
@@ -16410,20 +16432,14 @@ function openAvatarCropper(dataUrl, memberId) {
   const img = document.getElementById('avatar-crop-img');
   const zoomInp = document.getElementById('avatar-crop-zoom');
   const zoomLbl = document.getElementById('avatar-crop-zoom-lbl');
-  if (!ov || !img) return;
+  if (!ov || !img || !dataUrl) return;
   if (stage) stage.classList.remove('album-mode', 'qrcard-mode');
   if (eyebrow) eyebrow.textContent = 'Profile Picture';
   _cropState = { mode: 'avatar', stageW: 240, stageH: 240, memberId: memberId || '', dataUrl, natW: 1, natH: 1, baseScale: 1, zoom: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0, origX: 0, origY: 0 };
   if (zoomInp) zoomInp.value = '1';
   if (zoomLbl) zoomLbl.textContent = '1.0x';
-  img.onload = () => {
-    _cropState.natW = img.naturalWidth || 1;
-    _cropState.natH = img.naturalHeight || 1;
-    _cropState.baseScale = Math.max(_cropState.stageW / _cropState.natW, _cropState.stageH / _cropState.natH);
-    _updateAvatarCropTransform();
-  };
-  img.src = dataUrl;
   ov.classList.add('open');
+  _loadImageIntoCropper(img, dataUrl);
 }
 
 function openAlbumCropper(dataUrl) {
@@ -16439,14 +16455,8 @@ function openAlbumCropper(dataUrl) {
   _cropState = { mode: 'album', stageW: 280, stageH: 210, memberId: '', dataUrl, natW: 1, natH: 1, baseScale: 1, zoom: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0, origX: 0, origY: 0 };
   if (zoomInp) zoomInp.value = '1';
   if (zoomLbl) zoomLbl.textContent = '1.0x';
-  img.onload = () => {
-    _cropState.natW = img.naturalWidth || 1;
-    _cropState.natH = img.naturalHeight || 1;
-    _cropState.baseScale = Math.max(_cropState.stageW / _cropState.natW, _cropState.stageH / _cropState.natH);
-    _updateAvatarCropTransform();
-  };
-  img.src = dataUrl;
   ov.classList.add('open');
+  _loadImageIntoCropper(img, dataUrl);
 }
 
 function _clampAvatarCropOffset() {
@@ -16507,14 +16517,8 @@ function openQrCardCropper(dataUrl) {
   _cropState = { mode: 'qrcard', stageW: 240, stageH: 255, memberId: '', dataUrl, natW: 1, natH: 1, baseScale: 1, zoom: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0, origX: 0, origY: 0 };
   if (zoomInp) zoomInp.value = '1';
   if (zoomLbl) zoomLbl.textContent = '1.0x';
-  img.onload = () => {
-    _cropState.natW = img.naturalWidth || 1;
-    _cropState.natH = img.naturalHeight || 1;
-    _cropState.baseScale = Math.max(_cropState.stageW / _cropState.natW, _cropState.stageH / _cropState.natH);
-    _updateAvatarCropTransform();
-  };
-  img.src = dataUrl;
   ov.classList.add('open');
+  _loadImageIntoCropper(img, dataUrl);
 }
 
 function applyAvatarCrop() {
@@ -16540,7 +16544,12 @@ function applyAvatarCrop() {
   const dx = (outW - drawW) / 2 + (_cropState.x * ratioX);
   const dy = (outH - drawH) / 2 + (_cropState.y * ratioY);
   ctx.drawImage(img, dx, dy, drawW, drawH);
-  const croppedUrl = canvas.toDataURL('image/jpeg', 0.90);
+  let croppedUrl = _cropState.dataUrl;
+  try {
+    croppedUrl = canvas.toDataURL('image/jpeg', 0.92);
+  } catch (err) {
+    showToast('Using original photo (cross-origin protected)');
+  }
   closeAvatarCropper();
   if (isQrCard) {
     _qrCardState.photo = croppedUrl;
@@ -16583,7 +16592,7 @@ function applyAvatarCrop() {
     _cropState.startY = e.clientY;
     _cropState.origX = _cropState.x;
     _cropState.origY = _cropState.y;
-    stage.setPointerCapture(e.pointerId);
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
   });
   stage.addEventListener('pointermove', (e) => {
     if (!_cropState.dragging) return;
@@ -19065,7 +19074,7 @@ function openClearGlassInviteCardModal() {
                 <div class="font-display font-semibold text-[16.5px] leading-tight truncate">${escapeHtml(c.name)}</div>
                 <div class="flex items-center gap-1.5 mt-1.5">
                   <span class="cg-pill">${escapeHtml(c.code)}</span>
-                  <span class="cg-pill">${escapeHtml(todayStr)}</span>
+                  <span class="cg-pill">${c.circle === 'inner' ? 'Inner Circle' : escapeHtml(todayStr)}</span>
                 </div>
               </div>
             </div>
@@ -19098,8 +19107,12 @@ function openClearGlassInviteCardModal() {
         </div>
       </div>
 
-      <!-- QUICK CONTROLS: PICK MEMBER / CUSTOM IMAGE / NAME -->
+      <!-- QUICK CONTROLS: CIRCLE TOGGLE / PICK MEMBER / CUSTOM IMAGE / NAME -->
       <div class="space-y-2.5 p-3 rounded-2xl" style="background:var(--bg-muted);">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-full surface">
+          <button onclick="setQrCardCircle('family')" class="py-1.5 rounded-full text-[11px] font-bold transition" style="${(c.circle||'family')==='family' ? 'background:var(--obsidian);color:var(--bg-surface);' : 'color:var(--text-muted);'}">Family Circle</button>
+          <button onclick="setQrCardCircle('inner')" class="py-1.5 rounded-full text-[11px] font-bold transition" style="${c.circle==='inner' ? 'background:var(--obsidian);color:var(--bg-surface);' : 'color:var(--text-muted);'}">Inner Circle</button>
+        </div>
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           ${state.members.slice(0, 8).map(m => `
             <button onclick="selectQrCardMember('${m.id}')" class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold surface shrink-0" style="${c.memberId===m.id?'outline:1.5px solid var(--gold);':''}">${escapeHtml(m.name.split(' ')[0])}</button>
@@ -19125,6 +19138,17 @@ function openClearGlassInviteCardModal() {
   `);
 }
 
+function setQrCardCircle(circle) {
+  playSoftClick();
+  _qrCardState.circle = circle === 'inner' ? 'inner' : 'family';
+  if (_qrCardState.circle === 'inner' && (!_qrCardState.relation || _qrCardState.relation === 'Family')) {
+    _qrCardState.relation = 'Inner Circle';
+  } else if (_qrCardState.circle === 'family' && _qrCardState.relation === 'Inner Circle') {
+    _qrCardState.relation = 'Family';
+  }
+  openClearGlassInviteCardModal();
+}
+
 function selectQrCardMember(id) {
   const m = state.members.find(x => x.id === id);
   if (!m) return;
@@ -19139,6 +19163,7 @@ function selectQrCardMember(id) {
 function handleQrCardCustomPhoto(e) {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
+  e.target.value = '';
   const r = new FileReader();
   r.onload = () => {
     _qrCardState.memberId = '';
@@ -19237,7 +19262,7 @@ async function exportClearGlassQrCard(shareWhatsapp=false) {
     return tw + 60;
   };
   const pw1 = drawPill(c.code, 296, 210);
-  drawPill(todayStr, 296 + pw1, 210);
+  drawPill(c.circle === 'inner' ? 'Inner Circle' : todayStr, 296 + pw1, 210);
 
   // Top-Right White Circle with Crisp Vector Diagonal Arrow
   ctx.save();
@@ -19568,4 +19593,4 @@ if ('serviceWorker' in navigator) {
 </body>
 </html>
 
-<!-- v305-clean-no-bubbles-rounded-square-bar -->
+<!-- v306-inner-circle-toggle-and-cropper-fix -->
